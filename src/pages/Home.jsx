@@ -1,3 +1,4 @@
+//Home.jsx
 import { Link } from "react-router-dom";
 import "../styles/Home.css";
 
@@ -9,7 +10,7 @@ function Home() {
         <p className="hero-sub">
           Cute, stylish and affordable kids clothes
         </p>
-        <p>
+        <p className="hero-sub1">
   Our website is currently under maintenance. If you find any issues, please
   report them via the Contact page.
 </p>
