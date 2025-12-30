@@ -1,0 +1,190 @@
+/* CONTACT PAGE */
+.contact-page {
+  max-width: 500px;
+  margin: 40px auto;
+  background-color: #64284e; /* light mode */
+  padding: 32px;
+  border-radius: 12px;
+  text-align: center;
+  color: #111;
+  transition: background 0.4s ease, color 0.4s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: slideUp 0.8s forwards;
+}
+
+/* DARK MODE */
+.contact-page.dark {
+  background-color: #111;
+  color: #fff;
+}
+
+/* SUBTEXT */
+.contact-sub {
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.6s forwards;
+  animation-delay: 0.2s;
+  color: inherit;
+}
+
+/* FORM */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* INPUTS & TEXTAREA */
+.contact-form input,
+.contact-form textarea {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #000000;
+  background-color: #000000; /* light mode */
+  color: #111; /* light mode text */
+  font-size: 1rem;
+  outline: none;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s forwards;
+  transition: background 0.4s ease, color 0.4s ease, border 0.4s ease;
+}
+
+.contact-form input:nth-child(1),
+.contact-form textarea:nth-child(1) { animation-delay: 0.4s; }
+.contact-form input:nth-child(2) { animation-delay: 0.5s; }
+.contact-form textarea:nth-child(3) { animation-delay: 0.6s; }
+
+/* DARK MODE INPUTS */
+.contact-page.dark .contact-form input,
+.contact-page.dark .contact-form textarea {
+  background-color: #000;
+  color: #745252;
+  border: 1px solid #9d4edd;
+}
+
+/* BUTTON */
+.contact-form button {
+  background-color: #7c3aed;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: bounceIn 0.6s forwards;
+  animation-delay: 0.7s;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+
+.contact-page.dark .contact-form button {
+  background-color: #9d4edd;
+}
+
+.contact-form button:hover {
+  transform: scale(1.05);
+  background-color: #9d4edd;
+}
+
+/* SUCCESS & ERROR MESSAGES */
+.success-msg,
+.error-msg {
+  margin-top: 12px;
+  font-weight: bold;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeIn 0.5s forwards;
+}
+
+.success-msg { color: #28a745; animation-delay: 0.8s; }
+.error-msg { color: #dc3545; animation-delay: 0.8s; }
+
+/* CONTACT INFO */
+.contact-info {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s forwards;
+  animation-delay: 0.9s;
+}
+
+.contact-info p,
+.contact-info .dev-link {
+  font-size: 0.95rem;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-info .dev-link:hover {
+  text-decoration: underline;
+  color: #ff7eb9;
+}
+
+/* DARK MODE CONTACT INFO */
+.contact-page.dark .contact-info p,
+.contact-page.dark .contact-info .dev-link {
+  color: #000000;
+}
+
+/* ANIMATIONS */
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .contact-page { padding: 24px; }
+}
+
+@media (max-width: 480px) {
+  .contact-page { width: 90%; padding: 16px; }
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form button { width: 100%; }
+}

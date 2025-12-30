@@ -1,0 +1,192 @@
+/* =========================
+   LOGIN CONTAINER
+========================= */
+.login-container {
+  width: 90%;
+  max-width: 380px;
+  margin: 80px auto;
+  padding: 26px 22px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  text-align: center;
+}
+
+/* Dark mode card */
+body.dark .login-container {
+  background: #0f172a;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.6);
+}
+
+/* =========================
+   SHAKE ANIMATION
+========================= */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.shake {
+  animation: shake 0.45s ease;
+}
+
+/* =========================
+   INPUTS
+========================= */
+.login-container input {
+  width: 92%;                 /* 🔥 smaller so it stays inside */
+  padding: 11px 12px;
+  margin: 10px auto 0;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+/* input focus */
+.login-container input:focus {
+  border-color: #6366f1;
+}
+
+/* dark mode input */
+body.dark .login-container input {
+  background: #020617;
+  border-color: #334155;
+  color: #e5e7eb;
+}
+
+body.dark .login-container input::placeholder {
+  color: #94a3b8;
+}
+
+/* =========================
+   BUTTONS (COMMON)
+========================= */
+.google-btn,
+.email-btn,
+.login-btn {
+  width: 92%;
+  padding: 12px;
+  margin: 16px auto 0;
+  border-radius: 12px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+/* =========================
+   GOOGLE BUTTON
+========================= */
+.google-btn {
+  background: #000;
+  color: #fff;
+}
+
+.google-btn:hover {
+  background: #1f2937;
+}
+
+/* dark mode google */
+body.dark .google-btn {
+  background: #020617;
+  border: 1px solid #334155;
+}
+
+/* =========================
+   LOGIN BUTTON
+========================= */
+.login-btn {
+  background: #111827;
+  color: #fff;
+}
+
+.login-btn:hover {
+  background: #1f2937;
+}
+
+/* dark mode login */
+body.dark .login-btn {
+  background: #2563eb;
+}
+
+body.dark .login-btn:hover {
+  background: #1d4ed8;
+}
+
+/* =========================
+   EMAIL OTP BUTTON
+========================= */
+.email-btn {
+  background: #334155;
+  color: #fff;
+}
+
+.email-btn:hover {
+  background: #1e293b;
+}
+
+/* dark mode email otp */
+body.dark .email-btn {
+  background: #0ea5e9;
+}
+
+body.dark .email-btn:hover {
+  background: #0284c7;
+}
+
+/* =========================
+   DIVIDER
+========================= */
+.divider {
+  margin: 18px 0;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+/* =========================
+   ERROR MESSAGE
+========================= */
+.error-shake {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin: 12px auto 0;
+  width: 92%;
+}
+
+/* dark error */
+body.dark .error-shake {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+/* =========================
+   SMALL LINKS
+========================= */
+.login-container .small {
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.login-container .small a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+body.dark .login-container .small a {
+  color: #60a5fa;
+}

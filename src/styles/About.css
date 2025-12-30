@@ -1,0 +1,96 @@
+.about-page {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem 2rem;
+  text-align: center;
+  background-color: inherit; /* keep theme */
+  color: inherit;
+}
+
+.about-page.dark {
+  color: #fff; /* dark mode text */
+}
+
+/* Animate wrapper */
+.anim-wrapper {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+.anim-wrapper.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger animation */
+.anim-wrapper.heading.active { transition-delay: 0.2s; }
+.anim-wrapper.text.active { transition-delay: 0.4s; }
+.social-links .anim-wrapper.active:nth-child(1) { transition-delay: 0.6s; }
+.social-links .anim-wrapper.active:nth-child(2) { transition-delay: 0.8s; }
+.social-links .anim-wrapper.active:nth-child(3) { transition-delay: 1s; }
+.social-links .anim-wrapper.active:nth-child(4) { transition-delay: 1.2s; }
+
+/* Social links container */
+.social-links {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column; /* vertical layout */
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Buttons + links */
+.social-links a,
+.social-links button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  border: none;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+
+/* Animate in */
+.anim-wrapper.active a,
+.anim-wrapper.active button {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gradients */
+.social-links a {
+  background: linear-gradient(90deg, #ff758c, #ff7eb9);
+  color: #fff;
+}
+
+.social-links button {
+  background: linear-gradient(90deg, #4facfe, #00f2fe);
+  color: #fff;
+}
+
+/* Hover effect */
+.social-links a:hover,
+.social-links button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Dark mode buttons (keep gradient) */
+.about-page.dark .social-links a,
+.about-page.dark .social-links button {
+  color: #fff;
+}
+
+/* Ensure h2 and p inherit text color */
+.about-page h2,
+.about-page p {
+  color: inherit;
+  transition: color 0.4s ease;
+}

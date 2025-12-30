@@ -1,0 +1,262 @@
+/* ================= PAGE ================= */
+.auth-page {
+  min-height: calc(100vh - 140px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--bg);
+}
+
+/* ================= CARD ================= */
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  color: var(--text);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background .25s, color .25s;
+}
+
+/* ================= HEADINGS ================= */
+.auth-card h2 {
+  margin-bottom: 12px;
+  color: var(--accent);
+  text-align: center;
+}
+
+/* ================= INPUTS ================= */
+.auth-card input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.auth-card input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ================= BUTTONS ================= */
+.primary-btn,
+.auth-btn {
+  width: 100%;
+  padding: 12px 0;
+  margin-top: 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+}
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-btn {
+  background: #4caf50;
+  color: #fff;
+}
+
+.auth-btn:hover {
+  background: #45a049;
+}
+
+.auth-btn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+/* ================= ERROR ================= */
+.error {
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(220,38,38,.15);
+  color: var(--danger);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* ================= SUCCESS ================= */
+.success {
+  margin-top: 12px;
+  color: #4caf50;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ================= CARD SUCCESS STATE ================= */
+.auth-card.success {
+  border: 2px solid #4caf50;
+  pointer-events: none;
+  animation: pop 0.4s ease forwards;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes pop {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ================= SOFT SHAKE ================= */
+.shake {
+  animation: softShake 0.35s ease;
+}
+
+@keyframes softShake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+/* ================= OTP INPUTS ================= */
+.otp-inputs {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.otp-inputs input {
+  width: 48px;
+  height: 56px;
+  font-size: 22px;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.otp-inputs input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(59,130,246,.25);
+}
+
+.otp-inputs input.error {
+  border-color: #e53935;
+}
+
+/* OTP fade on success */
+.auth-card.success .otp-inputs input {
+  opacity: 0.4;
+  transform: scale(0.95);
+  transition: all 0.3s ease;
+}
+
+/* ================= OTP SUCCESS ================= */
+.otp-success {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: successFade 0.5s ease forwards;
+}
+
+.otp-success .checkmark {
+  font-size: 42px;
+  color: #22c55e;
+  animation: checkPop 0.4s ease;
+}
+
+@keyframes checkPop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes successFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= PASSWORD RULES ================= */
+.password-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.password-rules small {
+  font-size: 12px;
+  color: #ff0000;
+}
+
+.password-rules small.valid {
+  color: #22c55e;
+  font-weight: bold;
+  text-shadow: 0 0 4px #22c55e;
+  transition: color 0.2s ease, text-shadow 0.1s ease;
+}
+
+/* ================= RESEND ================= */
+.resend {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.resend-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #3b82f6;
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.resend-link:hover {
+  color: #2563eb;
+}
+
+.resend-link:disabled {
+  color: gray;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 480px) {
+  .auth-card {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .auth-card h2 {
+    font-size: 20px;
+  }
+
+  .auth-card input {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .password-rules small {
+    font-size: 11px;
+  }
+
+  .primary-btn,
+  .auth-btn {
+    font-size: 14px;
+    padding: 10px 0;
+  }
+}

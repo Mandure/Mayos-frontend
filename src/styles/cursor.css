@@ -1,0 +1,9 @@
+#teddy-cursor {
+  position: fixed;
+  width: 45px;
+  height: 45px;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: top 0.05s linear, left 0.05s linear;
+}

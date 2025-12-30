@@ -1,0 +1,127 @@
+/* ===== FOOTER BAR ===== */
+.footer-bar {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  min-height: 44px; /* apple-like */
+  padding: 6px 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  font-size: 13px;
+  background: var(--card);
+  color: var(--text);
+
+  border-top: 1px solid rgba(0,0,0,0.08);
+  z-index: 50;
+}
+
+/* Dark mode */
+body.dark .footer-bar {
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ===== LEFT ===== */
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 900;
+}
+
+.logo-gradient {
+  background: linear-gradient(90deg,#ff7aa2,#8b5cf6);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.logo-kids {
+  color: #ff8ccf;
+}
+
+/* ===== CENTER ===== */
+.footer-center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.footer-center span {
+  opacity: 0.85;
+}
+
+/* Map button – looks like text */
+.map-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}
+
+.map-btn:hover {
+  text-decoration: underline;
+}
+
+.map-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ===== RIGHT ===== */
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.footer-right a {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 500;
+}
+
+.footer-right a:hover {
+  text-decoration: underline;
+}
+
+.tiktok-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.copyright {
+  opacity: 0.6;
+  font-size: 12px;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 900px) {
+  .footer-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-center,
+  .footer-right {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

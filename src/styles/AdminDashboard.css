@@ -1,0 +1,31 @@
+.admin-dashboard {
+  padding: 40px;
+}
+
+.admin-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #7c3aed;
+  margin-bottom: 20px;
+}
+
+.admin-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 26px;
+}
+
+.admin-add-btn {
+  padding: 12px 20px;
+  background: #7c3aed;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.admin-add-btn:hover {
+  transform: scale(1.08);
+}

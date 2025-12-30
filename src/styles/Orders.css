@@ -1,0 +1,30 @@
+.orders-container {
+  padding: 40px;
+}
+
+.orders-title {
+  font-size: 30px;
+  font-weight: 800;
+  color: #7c3aed;
+  margin-bottom: 20px;
+}
+
+.order-card {
+  background: white;
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.order-card h3 {
+  color: #4b0082;
+}
+
+.order-status {
+  padding: 6px 12px;
+  border-radius: 8px;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+}

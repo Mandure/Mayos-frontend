@@ -1,0 +1,52 @@
+/* FULLSCREEN BLOCKER */
+.crop-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 9999; /* ABOVE EVERYTHING */
+  display: flex;
+    backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+}
+
+/* MODAL */
+.crop-modal {
+  width: 90%;
+  max-width: 360px;
+  background: #111;
+  border-radius: 16px;
+  padding: 1rem;
+  color: white;
+  text-align: center;
+}
+
+/* CROPPER AREA - FIXED SQUARE */
+.crop-area {
+  position: relative;
+  width: 100%;
+  padding-top: 100%; /* make height equal width */
+  margin: 1rem 0;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+
+/* Cropper should fill container */
+.reactEasyCrop_Container {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+/* ACTIONS */
+.crop-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
