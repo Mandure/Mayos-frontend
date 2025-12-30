@@ -1,42 +1,40 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import QRCode from "qrcode.react";
 
 export default function QRCodeWithLogo() {
   const qrRef = useRef();
-
   const websiteURL = "https://mayoskids.vercel.app";
   const logoURL = "/mayoskids.png"; // your logo in public folder
 
-  const downloadQR = () => {
+  useEffect(() => {
     const canvas = qrRef.current.querySelector("canvas");
-
     const ctx = canvas.getContext("2d");
     const img = new Image();
     img.src = logoURL;
     img.onload = () => {
-      const logoSize = canvas.width * 0.2; // logo is 20% of QR code
+      const logoSize = canvas.width * 0.2; // 20% of QR width
       const x = (canvas.width - logoSize) / 2;
       const y = (canvas.height - logoSize) / 2;
       ctx.drawImage(img, x, y, logoSize, logoSize);
-
-      // Download the canvas
-      const pngUrl = canvas.toDataURL("image/png").replace(
-        "image/png",
-        "image/octet-stream"
-      );
-      const downloadLink = document.createElement("a");
-      downloadLink.href = pngUrl;
-      downloadLink.download = "mayoskids_qr.png";
-      document.body.appendChild(downloadLink);
-      downloadLink.click();
-      document.body.removeChild(downloadLink);
     };
+  }, []);
+
+  const downloadQR = () => {
+    const canvas = qrRef.current.querySelector("canvas");
+    const pngUrl = canvas
+      .toDataURL("image/png")
+      .replace("image/png", "image/octet-stream");
+    const downloadLink = document.createElement("a");
+    downloadLink.href = pngUrl;
+    downloadLink.download = "mayoskids_qr.png";
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
   };
 
   return (
     <div style={{ textAlign: "center", marginTop: "40px" }}>
       <h2>Scan QR code to visit Mayos Kids</h2>
-
       <div
         ref={qrRef}
         style={{
