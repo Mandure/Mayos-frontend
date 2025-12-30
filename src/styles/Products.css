@@ -106,3 +106,39 @@ body.dark .products-title { color: #c4b5fd; }
 body.dark .product-card { background: #1f2937; color: #e5e7eb; box-shadow: 0 6px 18px rgba(0,0,0,0.6); }
 body.dark .product-card h3 { color: #f9fafb; }
 body.dark .product-card p { color: #d1d5db; }
+/* Products.css */
+
+/* Toast general styling */
+.my-toast {
+  background-color: #fff;       /* background */
+  color: #333;                  /* text color */
+  border: 1px solid #333;       /* border */
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Content inside toast */
+.toast-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Login button inside toast */
+.toast-login-btn {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.toast-login-btn:hover {
+  background-color: #0056b3;
+}
