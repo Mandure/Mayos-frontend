@@ -1,4 +1,3 @@
-// pages/AdminProducts.jsx
 import { useEffect, useState } from "react";
 import Cropper from "react-easy-crop";
 import cropProductImage from "../utils/cropProductImage";
@@ -8,7 +7,6 @@ import {
   updateProduct,
   deleteProduct,
 } from "../api/api";
-
 import "../styles/AdminProducts.css";
 
 export default function AdminProducts() {
@@ -28,12 +26,11 @@ export default function AdminProducts() {
     name: "",
     price: "",
     description: "",
-    image: null,          // cropped file
-    originalImage: null,  // original full file
-    imageUrl: "",         // Cloudinary URL
+    image: null,      // cropped file
+    imageUrl: "",     // Cloudinary URL
   });
 
-  // Load products
+  /* ================= LOAD PRODUCTS ================= */
   const loadProducts = async () => {
     try {
       const data = await getAdminProducts();
@@ -47,21 +44,22 @@ export default function AdminProducts() {
     loadProducts();
   }, []);
 
-  // Handle input change
+  /* ================= HANDLE INPUT ================= */
   const handleChange = (e) => {
     const { name, type, files, value } = e.target;
 
     if (type === "file" && files && files[0]) {
-      const file = files[0];
-      setTempFile(file);
-      setForm((prev) => ({ ...prev, originalImage: file })); // store full image
-      setShowCropper(true); // open cropper for cropped image
+      setTempFile(files[0]);
+      setShowCropper(true);
     } else {
-      setForm((prev) => ({ ...prev, [name]: value }));
+      setForm((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
     }
   };
 
-  // Submit create/update
+  /* ================= CREATE / UPDATE ================= */
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -74,9 +72,12 @@ export default function AdminProducts() {
     fd.append("price", form.price);
     fd.append("description", form.description);
 
-    if (form.image) fd.append("image", form.image, "cropped.jpg");         // cropped
-    if (form.originalImage) fd.append("originalImage", form.originalImage, "original.jpg"); // original
-    else if (form.imageUrl) fd.append("imageUrl", form.imageUrl);
+    if (form.image) {
+      fd.append("image", form.image, "cropped.jpg");         // Cropped image
+      fd.append("originalImage", tempFile || form.image);    // Original image
+    } else if (form.imageUrl) {
+      fd.append("imageUrl", form.imageUrl);
+    }
 
     try {
       if (editingId) {
@@ -85,8 +86,16 @@ export default function AdminProducts() {
         await createProduct(fd);
       }
 
-      setForm({ name: "", price: "", description: "", image: null, originalImage: null, imageUrl: "" });
+      setForm({
+        name: "",
+        price: "",
+        description: "",
+        image: null,
+        imageUrl: "",
+      });
       setEditingId(null);
+      setTempFile(null);
+      setShowCropper(false);
       loadProducts();
     } catch (err) {
       console.error(err);
@@ -94,7 +103,7 @@ export default function AdminProducts() {
     }
   };
 
-  // Edit product
+  /* ================= EDIT ================= */
   const handleEdit = (p) => {
     setEditingId(p._id);
     setForm({
@@ -102,18 +111,18 @@ export default function AdminProducts() {
       price: p.price,
       description: p.description || "",
       image: null,
-      originalImage: null,
       imageUrl: p.image || "",
     });
   };
 
-  // Delete product
+  /* ================= DELETE ================= */
   const handleDelete = async (id) => {
     if (!window.confirm("Delete product?")) return;
     await deleteProduct(id);
     loadProducts();
   };
 
+  /* ================= SEARCH ================= */
   const filtered = products.filter((p) =>
     p.name.toLowerCase().includes(search.toLowerCase())
   );
@@ -131,6 +140,7 @@ export default function AdminProducts() {
           onChange={handleChange}
           required
         />
+
         <input
           name="price"
           type="number"
@@ -140,7 +150,7 @@ export default function AdminProducts() {
           required
         />
 
-        {/* FILE UPLOAD */}
+        {/* File Upload */}
         <input
           type="file"
           name="image"
@@ -148,7 +158,7 @@ export default function AdminProducts() {
           onChange={handleChange}
         />
 
-        {/* CROP MODAL */}
+        {/* Cropper Modal */}
         {showCropper && tempFile && (
           <div className="cropper-modal">
             <div className="cropper-container">
@@ -164,6 +174,7 @@ export default function AdminProducts() {
                 }
               />
             </div>
+
             <div className="cropper-actions">
               <button
                 type="button"
@@ -172,9 +183,8 @@ export default function AdminProducts() {
                     URL.createObjectURL(tempFile),
                     croppedAreaPixels
                   );
-                  setForm((prev) => ({ ...prev, image: croppedFile })); // set cropped
+                  setForm((prev) => ({ ...prev, image: croppedFile }));
                   setShowCropper(false);
-                  setTempFile(null);
                 }}
               >
                 Save Crop
@@ -192,7 +202,7 @@ export default function AdminProducts() {
           </div>
         )}
 
-        {/* CLOUDINARY URL */}
+        {/* Cloudinary URL */}
         <input
           name="imageUrl"
           placeholder="Or paste Cloudinary image URL"
@@ -211,7 +221,7 @@ export default function AdminProducts() {
           {editingId ? "Update Product" : "Add Product"}
         </button>
 
-        {/* Preview cropped */}
+        {/* Preview */}
         {form.image && !showCropper && (
           <img
             src={URL.createObjectURL(form.image)}
@@ -236,9 +246,12 @@ export default function AdminProducts() {
             <img src={p.image} alt={p.name} />
             <h4>{p.name}</h4>
             <p>{p.price} ETB</p>
+
             <div className="admin-actions">
               <button onClick={() => handleEdit(p)}>Edit</button>
-              <button className="danger" onClick={() => handleDelete(p._id)}>Delete</button>
+              <button className="danger" onClick={() => handleDelete(p._id)}>
+                Delete
+              </button>
             </div>
           </div>
         ))}
