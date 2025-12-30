@@ -142,3 +142,8 @@ body.dark .product-card p { color: #d1d5db; }
 .toast-login-btn:hover {
   background-color: #0056b3;
 }
+@media (max-width: 768px) {
+  .product-card img {
+    height: 200px; /* smaller image height */
+  }
+}

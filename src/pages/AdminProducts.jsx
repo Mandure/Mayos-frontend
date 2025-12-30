@@ -1,5 +1,7 @@
-//pages/AdminProducts.jsx
+// pages/AdminProducts.jsx
 import { useEffect, useState } from "react";
+import Cropper from "react-easy-crop";
+import cropProductImage from "../utils/cropProductImage";
 import {
   getAdminProducts,
   createProduct,
@@ -14,79 +16,87 @@ export default function AdminProducts() {
   const [search, setSearch] = useState("");
   const [editingId, setEditingId] = useState(null);
 
-  const [form, setForm] = useState({
-  name: "",
-  price: "",
-  description: "",
-  image: null,     // file
-  imageUrl: "",    // cloudinary link
-});
+  // Cropper states
+  const [crop, setCrop] = useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState(1);
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
+  const [showCropper, setShowCropper] = useState(false);
+  const [tempFile, setTempFile] = useState(null);
 
+  // Form
+  const [form, setForm] = useState({
+    name: "",
+    price: "",
+    description: "",
+    image: null,     // cropped file
+    imageUrl: "",    // Cloudinary URL
+  });
 
   /* ================= LOAD PRODUCTS ================= */
   const loadProducts = async () => {
-  const data = await getAdminProducts();
-  setProducts(data);
-};
+    const data = await getAdminProducts();
+    setProducts(data);
+  };
 
   useEffect(() => {
     loadProducts();
   }, []);
 
- /* ================= HANDLE INPUT ================= */
-const handleChange = (e) => {
-  const { name, value, files, type } = e.target;
+  /* ================= HANDLE INPUT ================= */
+  const handleChange = (e) => {
+    const { name, type, files, value } = e.target;
 
-  setForm((prev) => ({
-    ...prev,
-    // file input → store File object
-    [name]: type === "file" ? (files && files[0] ? files[0] : null) : value,
-  }));
-};
-
-/* ================= CREATE / UPDATE ================= */
-const handleSubmit = async (e) => {
-  e.preventDefault();
-
-  // Check required fields
-  if (!form.name || !form.price || (!form.image && !form.imageUrl)) {
-    return alert("Please provide name, price, and an image (file or URL).");
-  }
-
-  const fd = new FormData();
-  fd.append("name", form.name);
-  fd.append("price", form.price);
-  fd.append("description", form.description);
-
-  if (form.image) {
-    fd.append("image", form.image); // uploaded file
-  } else if (form.imageUrl) {
-    fd.append("imageUrl", form.imageUrl); // cloudinary URL
-  }
-
-  try {
-    if (editingId) {
-      await updateProduct(editingId, fd);
+    if (type === "file" && files && files[0]) {
+      setTempFile(files[0]);
+      setShowCropper(true);
     } else {
-      await createProduct(fd);
+      setForm((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    }
+  };
+
+  /* ================= CREATE / UPDATE ================= */
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!form.name || !form.price || (!form.image && !form.imageUrl)) {
+      return alert("Please provide name, price, and an image (file or URL).");
     }
 
-    // Reset form fully after submit
-    setForm({
-      name: "",
-      price: "",
-      description: "",
-      image: null,
-      imageUrl: "",
-    });
-    setEditingId(null);
+    const fd = new FormData();
+    fd.append("name", form.name);
+    fd.append("price", form.price);
+    fd.append("description", form.description);
 
-    loadProducts();
-  } catch (err) {
-    console.error(err);
-    alert("Failed to save product. Check console for details.");
-  }
-};
+    if (form.image) {
+      fd.append("image", form.image, "product.jpg");
+    } else if (form.imageUrl) {
+      fd.append("imageUrl", form.imageUrl);
+    }
+
+    try {
+      if (editingId) {
+        await updateProduct(editingId, fd);
+      } else {
+        await createProduct(fd);
+      }
+
+      setForm({
+        name: "",
+        price: "",
+        description: "",
+        image: null,
+        imageUrl: "",
+      });
+      setEditingId(null);
+      loadProducts();
+    } catch (err) {
+      console.error(err);
+      alert("Failed to save product. Check console.");
+    }
+  };
 
   /* ================= EDIT ================= */
   const handleEdit = (p) => {
@@ -96,6 +106,7 @@ const handleSubmit = async (e) => {
       price: p.price,
       description: p.description || "",
       image: null,
+      imageUrl: p.image || "",
     });
   };
 
@@ -117,51 +128,104 @@ const handleSubmit = async (e) => {
 
       {/* FORM */}
       <form onSubmit={handleSubmit} className="admin-form">
-  <input
-    name="name"
-    placeholder="Product name"
-    value={form.name}
-    onChange={handleChange}
-    required
-  />
+        <input
+          name="name"
+          placeholder="Product name"
+          value={form.name}
+          onChange={handleChange}
+          required
+        />
 
-  <input
-    name="price"
-    type="number"
-    placeholder="Price"
-    value={form.price}
-    onChange={handleChange}
-    required
-  />
+        <input
+          name="price"
+          type="number"
+          placeholder="Price"
+          value={form.price}
+          onChange={handleChange}
+          required
+        />
 
-  {/* OPTION 1: Upload file */}
-  <input
-    type="file"
-    name="image"
-    accept="image/*"
-    onChange={handleChange}
-  />
+        {/* File Upload */}
+        <input
+          type="file"
+          name="image"
+          accept="image/*"
+          onChange={handleChange}
+        />
 
-  {/* OPTION 2: Cloudinary URL */}
-  <input
-    name="imageUrl"
-    placeholder="Or paste Cloudinary image URL"
-    value={form.imageUrl}
-    onChange={handleChange}
-  />
+        {/* Cropper Modal */}
+        {showCropper && tempFile && (
+          <div className="cropper-modal">
+            <div className="cropper-container">
+              <Cropper
+                image={URL.createObjectURL(tempFile)}
+                crop={crop}
+                zoom={zoom}
+                aspect={4 / 3} // card aspect ratio
+                onCropChange={setCrop}
+                onZoomChange={setZoom}
+                onCropComplete={(_, croppedAreaPixels) =>
+                  setCroppedAreaPixels(croppedAreaPixels)
+                }
+              />
+            </div>
 
-  <textarea
-    name="description"
-    placeholder="Description"
-    value={form.description}
-    onChange={handleChange}
-  />
+            <div className="cropper-actions">
+              <button
+                type="button"
+                onClick={async () => {
+                  const croppedFile = await cropProductImage(
+                    URL.createObjectURL(tempFile),
+                    croppedAreaPixels
+                  );
+                  setForm((prev) => ({ ...prev, image: croppedFile }));
+                  setShowCropper(false);
+                  setTempFile(null);
+                }}
+              >
+                Save Crop
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowCropper(false);
+                  setTempFile(null);
+                }}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
 
-  <button type="submit">
-    {editingId ? "Update Product" : "Add Product"}
-  </button>
-</form>
+        {/* Cloudinary URL */}
+        <input
+          name="imageUrl"
+          placeholder="Or paste Cloudinary image URL"
+          value={form.imageUrl}
+          onChange={handleChange}
+        />
 
+        <textarea
+          name="description"
+          placeholder="Description"
+          value={form.description}
+          onChange={handleChange}
+        />
+
+        <button type="submit">
+          {editingId ? "Update Product" : "Add Product"}
+        </button>
+
+        {/* Preview */}
+        {form.image && !showCropper && (
+          <img
+            src={URL.createObjectURL(form.image)}
+            alt="Cropped Preview"
+            className="preview-img"
+          />
+        )}
+      </form>
 
       {/* SEARCH */}
       <input
@@ -171,7 +235,7 @@ const handleSubmit = async (e) => {
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      {/* LIST */}
+      {/* PRODUCTS GRID */}
       <div className="admin-grid">
         {filtered.map((p) => (
           <div key={p._id} className="admin-card">
