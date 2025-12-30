@@ -16,20 +16,20 @@ export default function AdminProducts() {
   const [search, setSearch] = useState("");
   const [editingId, setEditingId] = useState(null);
 
-  // Cropper states
+  // Cropper state
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
   const [showCropper, setShowCropper] = useState(false);
   const [tempFile, setTempFile] = useState(null);
 
-  // Form
   const [form, setForm] = useState({
     name: "",
     price: "",
     description: "",
-    image: null,     // cropped file
-    imageUrl: "",    // Cloudinary URL
+    image: null,          // cropped image
+    originalImage: null,  // original file
+    imageUrl: "",         // optional Cloudinary URL
   });
 
   /* ================= LOAD PRODUCTS ================= */
@@ -44,11 +44,13 @@ export default function AdminProducts() {
 
   /* ================= HANDLE INPUT ================= */
   const handleChange = (e) => {
-    const { name, type, files, value } = e.target;
+    const { name, files, type, value } = e.target;
 
     if (type === "file" && files && files[0]) {
-      setTempFile(files[0]);
-      setShowCropper(true);
+      const file = files[0];
+      setTempFile(file);                        // for cropper
+      setForm((prev) => ({ ...prev, originalImage: file })); // store original
+      setShowCropper(true);                     // open cropper modal
     } else {
       setForm((prev) => ({
         ...prev,
@@ -70,11 +72,9 @@ export default function AdminProducts() {
     fd.append("price", form.price);
     fd.append("description", form.description);
 
-    if (form.image) {
-      fd.append("image", form.image, "product.jpg");
-    } else if (form.imageUrl) {
-      fd.append("imageUrl", form.imageUrl);
-    }
+    if (form.image) fd.append("image", form.image); // cropped for admin cards
+    if (form.originalImage) fd.append("originalImage", form.originalImage); // full image
+    else if (form.imageUrl) fd.append("imageUrl", form.imageUrl);
 
     try {
       if (editingId) {
@@ -88,13 +88,14 @@ export default function AdminProducts() {
         price: "",
         description: "",
         image: null,
+        originalImage: null,
         imageUrl: "",
       });
       setEditingId(null);
       loadProducts();
     } catch (err) {
       console.error(err);
-      alert("Failed to save product. Check console.");
+      alert("Failed to save product. Check console for details.");
     }
   };
 
@@ -106,6 +107,7 @@ export default function AdminProducts() {
       price: p.price,
       description: p.description || "",
       image: null,
+      originalImage: null,
       imageUrl: p.image || "",
     });
   };
@@ -135,7 +137,6 @@ export default function AdminProducts() {
           onChange={handleChange}
           required
         />
-
         <input
           name="price"
           type="number"
@@ -145,7 +146,7 @@ export default function AdminProducts() {
           required
         />
 
-        {/* File Upload */}
+        {/* FILE UPLOAD */}
         <input
           type="file"
           name="image"
@@ -153,7 +154,7 @@ export default function AdminProducts() {
           onChange={handleChange}
         />
 
-        {/* Cropper Modal */}
+        {/* CROP MODAL */}
         {showCropper && tempFile && (
           <div className="cropper-modal">
             <div className="cropper-container">
@@ -161,15 +162,14 @@ export default function AdminProducts() {
                 image={URL.createObjectURL(tempFile)}
                 crop={crop}
                 zoom={zoom}
-                aspect={4 / 3} // card aspect ratio
+                aspect={4 / 3}
                 onCropChange={setCrop}
                 onZoomChange={setZoom}
-                onCropComplete={(_, croppedAreaPixels) =>
+                onCropComplete={(croppedArea, croppedAreaPixels) =>
                   setCroppedAreaPixels(croppedAreaPixels)
                 }
               />
             </div>
-
             <div className="cropper-actions">
               <button
                 type="button"
@@ -198,7 +198,7 @@ export default function AdminProducts() {
           </div>
         )}
 
-        {/* Cloudinary URL */}
+        {/* CLOUDINARY URL */}
         <input
           name="imageUrl"
           placeholder="Or paste Cloudinary image URL"
@@ -216,15 +216,6 @@ export default function AdminProducts() {
         <button type="submit">
           {editingId ? "Update Product" : "Add Product"}
         </button>
-
-        {/* Preview */}
-        {form.image && !showCropper && (
-          <img
-            src={URL.createObjectURL(form.image)}
-            alt="Cropped Preview"
-            className="preview-img"
-          />
-        )}
       </form>
 
       {/* SEARCH */}
@@ -235,14 +226,13 @@ export default function AdminProducts() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      {/* PRODUCTS GRID */}
+      {/* PRODUCT LIST */}
       <div className="admin-grid">
         {filtered.map((p) => (
           <div key={p._id} className="admin-card">
             <img src={p.image} alt={p.name} />
             <h4>{p.name}</h4>
             <p>{p.price} ETB</p>
-
             <div className="admin-actions">
               <button onClick={() => handleEdit(p)}>Edit</button>
               <button className="danger" onClick={() => handleDelete(p._id)}>

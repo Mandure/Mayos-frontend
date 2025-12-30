@@ -1,3 +1,4 @@
+// pages/ProductDetail.jsx
 import React, { useEffect, useState, useContext } from "react";
 import { useParams } from "react-router-dom";
 import { getProductById } from "../api/api";
@@ -36,6 +37,9 @@ export default function ProductDetail() {
   if (loading) return <div>Loading product...</div>;
   if (!product) return <div>Product not found</div>;
 
+  // Use the original image if it exists, fallback to cropped image
+  const displayImage = product.originalImage || product.image;
+
   return (
     <div className="product-detail-page">
       <div className="product-detail-card">
@@ -46,7 +50,7 @@ export default function ProductDetail() {
           style={{ cursor: "zoom-in" }}
         >
           <img
-            src={product.image}
+            src={displayImage}
             alt={product.name}
             onContextMenu={(e) => e.preventDefault()} // disable right-click
           />
@@ -72,12 +76,15 @@ export default function ProductDetail() {
         className="modal-content"
       >
         <img
-          src={product.image}
+          src={displayImage}
           alt={product.name}
           style={{ width: "100%", height: "auto" }}
-          onContextMenu={(e) => e.preventDefault()} // prevent download
+          onContextMenu={(e) => e.preventDefault()}
         />
-        <button className="modal-close-btn" onClick={() => setIsModalOpen(false)}>
+        <button
+          className="modal-close-btn"
+          onClick={() => setIsModalOpen(false)}
+        >
           ✕
         </button>
       </Modal>
