@@ -2,16 +2,47 @@
   padding: 40px;
   max-width: 1200px;
   margin: auto;
-  text-align: center;
 }
 
 .products-title {
+  text-align: center;
   font-size: 32px;
   margin-bottom: 24px;
   color: #7c3aed;
 }
 
-/* GRID */
+/* 🔐 ADMIN FORM */
+.admin-form {
+  background: #f9f7ff;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 30px;
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.admin-form h3 {
+  color: #4b0082;
+}
+
+.admin-form input {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.admin-form button {
+  background: #7c3aed;
+  color: white;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* PRODUCTS GRID */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -20,47 +51,147 @@
 
 /* PRODUCT CARD */
 .product-card {
-  background: #eed2d2;
+  background: white;
   padding: 16px;
-  border-radius: 16px;
-  text-decoration: none;
-  color: #4b0082;
+  border-radius: 18px;
   box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: 0.3s ease;
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;       /* ✅ prevent image overflow */
-  height: 100%;           /* optional if grid items should be same height */
 }
-
 
 .product-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 28px rgba(0,0,0,0.2);
 }
 
-/* IMAGE FIX */
 .product-card img {
   width: 100%;
-  height: 200px;        /* fixed height */
-  object-fit: cover;    /* crop, no stretching */
   border-radius: 14px;
-  margin-bottom: 10px;
 }
 
-/* PRODUCT INFO */
 .product-card h3 {
   margin: 10px 0;
   color: #4b0082;
 }
 
+.price {
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* ACTION BUTTONS */
+.product-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.cart-btn {
+  background: #ff7ab6;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+}
+
+.buy-btn {
+  background: #7c3aed;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+}
+/* PRODUCTS PAGE */
+.products-container {
+  padding: 40px;
+  text-align: center;
+}
+
+/* TITLE */
+.products-title {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #7c3aed;
+}
+
+/* GRID */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+/* PRODUCT CARD (LIGHT MODE) */
+.product-card {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: #4b0082;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* IMAGE */
+.product-card img {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+
+/* PRICE */
 .product-card p {
   font-weight: bold;
   margin-top: 6px;
 }
 
-/* ACTION BUTTONS */
+/* ========================= */
+/* 🌙 DARK MODE STYLES */
+/* ========================= */
+
+.dark .products-container {
+  background: #0f172a;
+}
+
+.dark .products-title {
+  color: #c4b5fd;
+}
+
+/* DARK PRODUCT CARD */
+.dark .product-card {
+  background: #1e293b;
+  color: #e5e7eb;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+.dark .product-card:hover {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8);
+}
+
+/* DARK PRICE */
+.dark .product-card p {
+  color: #f9a8d4;
+}
+/* DARK MODE PRODUCT CARD */
+body.dark .product-card {
+  background: #1f2937; /* dark slate */
+  color: #e5e7eb;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+body.dark .product-card h3 {
+  color: #f9fafb;
+}
+
+body.dark .product-card p {
+  color: #d1d5db;
+}
 .product-actions {
   display: flex;
   gap: 10px;
@@ -104,15 +235,6 @@
   transform: scale(1.05);
   box-shadow: 0 0 15px rgba(255,107,107,1);
 }
-
-/* DARK MODE */
-body.dark .products-container { background: #0f172a; }
-body.dark .products-title { color: #c4b5fd; }
-body.dark .product-card { background: #1f2937; color: #e5e7eb; box-shadow: 0 6px 18px rgba(0,0,0,0.6); }
-body.dark .product-card h3 { color: #f9fafb; }
-body.dark .product-card p { color: #d1d5db; }
-/* Products.css */
-
 /* Toast general styling */
 .my-toast {
   background-color: #fff;       /* background */
