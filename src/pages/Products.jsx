@@ -9,12 +9,26 @@ export default function Products() {
   const [products, setProducts] = useState([]);
   const { addToCart } = useContext(CartContext); // ✅ USE CONTEXT
 
+console.log("VITE_API_URL:", import.meta.env.VITE_API_URL);
+
+
   useEffect(() => {
-    getProducts().then(setProducts);
-  }, []);
+  const fetchProducts = async () => {
+    try {
+      const res = await getProducts();
+      console.log(res); // <-- see what comes from backend
+      // if your API returns { products: [...] }
+      setProducts(res.products || res); 
+    } catch (err) {
+      console.error(err);
+    }
+  };
+  fetchProducts();
+}, []);
 
   return (
     <div className="products-container">
+      <h6>This website still on mentainance </h6>
       <h2>Available Products</h2>
 
       <div className="products-grid">

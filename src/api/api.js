@@ -2,9 +2,10 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: import.meta.env.VITE_API_URL,
   withCredentials: true,
 });
+
 
 // ⚠️ NOTE: Axios interceptor returns res.data directly
 
@@ -65,14 +66,14 @@ export const uploadAvatar = (formData, onProgress) => {
 
 /* ================= PRODUCTS ================= */
 export const getProducts = () =>
-  API.get("/products").then(res => res.data);
+  API.get("/products").then(res => res.data); // now correct
 
 export const getProductById = (id) =>
   API.get(`/products/${id}`).then(res => res.data);
 
 // ADMIN PRODUCTS
 export const getAdminProducts = () =>
-  API.get("/admin/products").then(res => res.data);
+  API.get("/products/admin").then(res => res.data);
 
 export const createProduct = (data) =>
   API.post("/admin/products", data);

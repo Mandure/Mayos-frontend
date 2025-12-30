@@ -6,7 +6,7 @@ import { auth } from "../firebase";
 
 export const AuthContext = createContext();
 
-const API = "http://localhost:5000/api/auth";
+const API = "https://mayos-backend.onrender.com/api/auth";
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
