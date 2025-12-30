@@ -9,6 +9,11 @@ function Home() {
         <p className="hero-sub">
           Cute, stylish and affordable kids clothes
         </p>
+        <p>
+  Our website is currently under maintenance. If you find any issues, please
+  report them via the Contact page.
+</p>
+
 
         <Link to="/products" className="hero-btn">
           Explore Products

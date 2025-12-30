@@ -72,18 +72,18 @@ export const getProductById = (id) =>
   API.get(`/products/${id}`).then(res => res.data);
 
 // ADMIN PRODUCTS
+
 export const getAdminProducts = () =>
-  API.get("/products/admin").then(res => res.data);
+  API.get("/products/admin").then((res) => res.data);
 
 export const createProduct = (data) =>
-  API.post("/admin/products", data);
+  API.post("/products", data);               // ✅ FIXED
 
 export const updateProduct = (id, data) =>
-  API.patch(`/admin/products/${id}`, data);
-
+  API.patch(`/products/${id}`, data);         // ✅ FIXED
 
 export const deleteProduct = (id) =>
-  API.delete(`/admin/products/${id}`);
+  API.delete(`/products/${id}`);              // ✅ FIXED
 
 /* ================= ORDERS ================= */
 export const createOrder = (data) =>
