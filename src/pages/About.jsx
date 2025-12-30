@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { FaTiktok, FaTelegramPlane, FaMapMarkerAlt, FaInstagram } from "react-icons/fa";
-import QRCodeComponent from "../components/QRCodeComponent";
+import QRCodeWithCircularLogo from "../components/QRCodeComponent";
 import "../styles/About.css";
 
 export default function About({ theme }) {
@@ -68,7 +68,7 @@ export default function About({ theme }) {
             <FaInstagram /> Contact Developer
           </a>
         </div>
-         <QRCodeComponent/>
+         <QRCodeWithCircularLogo size={200} />
       </div>
     </div>
   );
