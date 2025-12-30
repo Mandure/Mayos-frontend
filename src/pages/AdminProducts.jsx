@@ -49,9 +49,15 @@ export default function AdminProducts() {
     const { name, type, files, value } = e.target;
 
     if (type === "file" && files && files[0]) {
-      setTempFile(files[0]);
-      setShowCropper(true);
-    } else {
+  setTempFile(files[0]);
+
+  // RESET cropper state ✅
+  setCrop({ x: 0, y: 0 });
+  setZoom(1);
+  setCroppedAreaPixels(null);
+
+  setShowCropper(true);
+} else {
       setForm((prev) => ({
         ...prev,
         [name]: value,
@@ -163,32 +169,50 @@ export default function AdminProducts() {
           <div className="cropper-modal">
             <div className="cropper-container">
               <Cropper
-                image={URL.createObjectURL(tempFile)}
-                crop={crop}
-                zoom={zoom}
-                aspect={4 / 3}
-                onCropChange={setCrop}
-                onZoomChange={setZoom}
-                onCropComplete={(_, croppedAreaPixels) =>
-                  setCroppedAreaPixels(croppedAreaPixels)
-                }
-              />
+  image={URL.createObjectURL(tempFile)}
+  crop={crop}
+  zoom={zoom}
+  aspect={1}          // ✅ MUST be 1:1
+  zoomWithScroll={false}
+  onCropChange={setCrop}
+  onZoomChange={setZoom}
+  onCropComplete={(_, croppedAreaPixels) =>
+    setCroppedAreaPixels(croppedAreaPixels)
+  }
+/>
+
             </div>
 
             <div className="cropper-actions">
               <button
-                type="button"
-                onClick={async () => {
-                  const croppedFile = await cropProductImage(
-                    URL.createObjectURL(tempFile),
-                    croppedAreaPixels
-                  );
-                  setForm((prev) => ({ ...prev, image: croppedFile }));
-                  setShowCropper(false);
-                }}
-              >
-                Save Crop
-              </button>
+  type="button"
+  onClick={async () => {
+    const img = new Image();
+    img.src = URL.createObjectURL(tempFile);
+
+    img.onload = async () => {
+      // 🟢 If image already 800x800 → skip cropping
+      if (img.width === 800 && img.height === 800) {
+        setForm((prev) => ({
+          ...prev,
+          image: tempFile,
+        }));
+      } else {
+        // 🟡 Crop + resize
+        const croppedFile = await cropProductImage(
+          img.src,
+          croppedAreaPixels
+        );
+        setForm((prev) => ({ ...prev, image: croppedFile }));
+      }
+
+      setShowCropper(false);
+    };
+  }}
+>
+  Save Crop
+</button>
+
               <button
                 type="button"
                 onClick={() => {
