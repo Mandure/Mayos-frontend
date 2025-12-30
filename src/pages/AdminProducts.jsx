@@ -28,12 +28,12 @@ export default function AdminProducts() {
     name: "",
     price: "",
     description: "",
-    image: null,          // cropped file (for admin card)
-    originalImage: null,  // original file (for product detail)
-    imageUrl: "",         // optional Cloudinary URL
+    image: null,          // cropped file
+    originalImage: null,  // original full file
+    imageUrl: "",         // Cloudinary URL
   });
 
-  /* ================= LOAD PRODUCTS ================= */
+  // Load products
   const loadProducts = async () => {
     try {
       const data = await getAdminProducts();
@@ -47,24 +47,21 @@ export default function AdminProducts() {
     loadProducts();
   }, []);
 
-  /* ================= HANDLE INPUT ================= */
+  // Handle input change
   const handleChange = (e) => {
     const { name, type, files, value } = e.target;
 
     if (type === "file" && files && files[0]) {
       const file = files[0];
-      setTempFile(file);                            // for cropper preview
-      setForm((prev) => ({ ...prev, originalImage: file })); // store original
-      setShowCropper(true);                         // open cropper modal
+      setTempFile(file);
+      setForm((prev) => ({ ...prev, originalImage: file })); // store full image
+      setShowCropper(true); // open cropper for cropped image
     } else {
-      setForm((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
+      setForm((prev) => ({ ...prev, [name]: value }));
     }
   };
 
-  /* ================= CREATE / UPDATE ================= */
+  // Submit create/update
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -77,39 +74,27 @@ export default function AdminProducts() {
     fd.append("price", form.price);
     fd.append("description", form.description);
 
-    // Append cropped image for admin cards
-    if (form.image) fd.append("image", form.image, "product-cropped.jpg");
-
-    // Append original image for product detail
-    if (form.originalImage) fd.append("originalImage", form.originalImage, form.originalImage.name);
-
-    // If using Cloudinary URL instead
-    if (!form.image && !form.originalImage && form.imageUrl) {
-      fd.append("imageUrl", form.imageUrl);
-    }
+    if (form.image) fd.append("image", form.image, "cropped.jpg");         // cropped
+    if (form.originalImage) fd.append("originalImage", form.originalImage, "original.jpg"); // original
+    else if (form.imageUrl) fd.append("imageUrl", form.imageUrl);
 
     try {
-      if (editingId) await updateProduct(editingId, fd);
-      else await createProduct(fd);
+      if (editingId) {
+        await updateProduct(editingId, fd);
+      } else {
+        await createProduct(fd);
+      }
 
-      // Reset form
-      setForm({
-        name: "",
-        price: "",
-        description: "",
-        image: null,
-        originalImage: null,
-        imageUrl: "",
-      });
+      setForm({ name: "", price: "", description: "", image: null, originalImage: null, imageUrl: "" });
       setEditingId(null);
       loadProducts();
     } catch (err) {
       console.error(err);
-      alert("Failed to save product. Check console for details.");
+      alert("Failed to save product. Check console.");
     }
   };
 
-  /* ================= EDIT ================= */
+  // Edit product
   const handleEdit = (p) => {
     setEditingId(p._id);
     setForm({
@@ -122,19 +107,13 @@ export default function AdminProducts() {
     });
   };
 
-  /* ================= DELETE ================= */
+  // Delete product
   const handleDelete = async (id) => {
     if (!window.confirm("Delete product?")) return;
-    try {
-      await deleteProduct(id);
-      loadProducts();
-    } catch (err) {
-      console.error(err);
-      alert("Failed to delete product.");
-    }
+    await deleteProduct(id);
+    loadProducts();
   };
 
-  /* ================= SEARCH ================= */
   const filtered = products.filter((p) =>
     p.name.toLowerCase().includes(search.toLowerCase())
   );
@@ -193,7 +172,7 @@ export default function AdminProducts() {
                     URL.createObjectURL(tempFile),
                     croppedAreaPixels
                   );
-                  setForm((prev) => ({ ...prev, image: croppedFile }));
+                  setForm((prev) => ({ ...prev, image: croppedFile })); // set cropped
                   setShowCropper(false);
                   setTempFile(null);
                 }}
@@ -232,7 +211,7 @@ export default function AdminProducts() {
           {editingId ? "Update Product" : "Add Product"}
         </button>
 
-        {/* PREVIEW */}
+        {/* Preview cropped */}
         {form.image && !showCropper && (
           <img
             src={URL.createObjectURL(form.image)}
@@ -259,9 +238,7 @@ export default function AdminProducts() {
             <p>{p.price} ETB</p>
             <div className="admin-actions">
               <button onClick={() => handleEdit(p)}>Edit</button>
-              <button className="danger" onClick={() => handleDelete(p._id)}>
-                Delete
-              </button>
+              <button className="danger" onClick={() => handleDelete(p._id)}>Delete</button>
             </div>
           </div>
         ))}
