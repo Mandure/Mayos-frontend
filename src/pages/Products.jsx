@@ -61,10 +61,13 @@ export default function Products() {
       <div className="products-grid">
         {products.map((p) => (
           <div key={p._id} className="product-card">
-            <Link to={`/product/${p._id}`}>
-              <img src={p.image} alt={p.name} className="product-image" />
-              <h3>{p.name}</h3>
-            </Link>
+            <Link to={`/product/${p._id}`} className="product-link">
+             <div className="image-wrapper">
+             <img src={p.image} alt={p.name} />
+            </div>
+            <h3>{p.name}</h3>
+           </Link>
+
 
             <p className="price">{p.price} ETB</p>
 

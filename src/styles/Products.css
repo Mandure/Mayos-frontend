@@ -1,136 +1,43 @@
+/* =========================
+   PRODUCTS PAGE
+========================= */
+
 .products-container {
   padding: 40px;
   max-width: 1200px;
   margin: auto;
+  text-align: center;
 }
 
-.products-title {
-  text-align: center;
+/* TITLE */
+.products-container h2 {
   font-size: 32px;
   margin-bottom: 24px;
   color: #7c3aed;
 }
 
-/* 🔐 ADMIN FORM */
-.admin-form {
-  background: #f9f7ff;
-  padding: 20px;
-  border-radius: 14px;
-  margin-bottom: 30px;
-  display: grid;
-  gap: 12px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-}
+/* =========================
+   PRODUCTS GRID
+========================= */
 
-.admin-form h3 {
-  color: #4b0082;
-}
-
-.admin-form input {
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-}
-
-.admin-form button {
-  background: #7c3aed;
-  color: white;
-  padding: 10px;
-  border-radius: 12px;
-  border: none;
-  cursor: pointer;
-  font-weight: 700;
-}
-
-/* PRODUCTS GRID */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 28px;
 }
 
-/* PRODUCT CARD */
-.product-card {
-  background: white;
-  padding: 16px;
-  border-radius: 18px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-  transition: 0.3s ease;
-  text-align: center;
-}
+/* =========================
+   PRODUCT CARD
+========================= */
 
-.product-card:hover {
-  transform: translateY(-6px);
-}
-
-.product-card img {
-  width: 100%;
-  border-radius: 14px;
-}
-
-.product-card h3 {
-  margin: 10px 0;
-  color: #4b0082;
-}
-
-.price {
-  font-weight: bold;
-  margin-bottom: 12px;
-}
-
-/* ACTION BUTTONS */
-.product-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
-
-.cart-btn {
-  background: #ff7ab6;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 10px;
-  color: white;
-  cursor: pointer;
-}
-
-.buy-btn {
-  background: #7c3aed;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 10px;
-  color: white;
-  cursor: pointer;
-}
-/* PRODUCTS PAGE */
-.products-container {
-  padding: 40px;
-  text-align: center;
-}
-
-/* TITLE */
-.products-title {
-  font-size: 32px;
-  margin-bottom: 20px;
-  color: #7c3aed;
-}
-
-/* GRID */
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 28px;
-}
-
-/* PRODUCT CARD (LIGHT MODE) */
 .product-card {
   background: #ffffff;
   padding: 16px;
-  border-radius: 16px;
-  text-decoration: none;
-  color: #4b0082;
+  border-radius: 18px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
 }
 
 .product-card:hover {
@@ -138,127 +45,93 @@
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
 }
 
-/* IMAGE */
-.product-card img {
-  width: 100%;
-  border-radius: 14px;
-  margin-bottom: 10px;
-}
-
-/* PRICE */
-.product-card p {
-  font-weight: bold;
-  margin-top: 6px;
-}
-
-/* ========================= */
-/* 🌙 DARK MODE STYLES */
-/* ========================= */
-
-.dark .products-container {
-  background: #0f172a;
-}
-
-.dark .products-title {
-  color: #c4b5fd;
-}
-
-/* DARK PRODUCT CARD */
-.dark .product-card {
-  background: #1e293b;
-  color: #e5e7eb;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
-}
-
-.dark .product-card:hover {
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8);
-}
-
-/* DARK PRICE */
-.dark .product-card p {
-  color: #f9a8d4;
-}
-/* DARK MODE PRODUCT CARD */
-body.dark .product-card {
-  background: #1f2937; /* dark slate */
-  color: #e5e7eb;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
-}
-
-body.dark .product-card h3 {
-  color: #f9fafb;
-}
-
-body.dark .product-card p {
-  color: #d1d5db;
-}
-.product-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.cart-btn {
-  flex: 1;
-  background: #7c3aed;
-  color: white;
-  border: none;
-  padding: 10px;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.buy-btn {
-  flex: 1;
-  background: #22c55e;
-  color: white;
+/* LINK RESET */
+.product-link {
   text-decoration: none;
-  padding: 10px;
-  border-radius: 10px;
-  text-align: center;
+  color: inherit;
 }
-/* Add this to Products.css */
+
+/* =========================
+   IMAGE CENTER FIX ✅
+========================= */
+
+.image-wrapper {
+  height: 220px;
+  background: #f3f4f6;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.image-wrapper img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* =========================
+   PRODUCT INFO
+========================= */
+
+.product-card h3 {
+  margin: 12px 0 6px;
+  color: #4b0082;
+  font-size: 18px;
+}
+
+.price {
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #111827;
+}
+
+/* =========================
+   ADD TO CART BUTTON
+========================= */
+
 .add-to-cart-btn {
+  margin-top: auto;
   background: #ff6b6b;
-  color: white;
-  padding: 0.5rem 1rem;
+  color: #ffffff;
+  padding: 0.6rem 1.2rem;
   border: none;
   border-radius: 30px;
   cursor: pointer;
   font-weight: bold;
-  transition: 0.3s all;
-  box-shadow: 0 0 5px rgba(255,107,107,0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 6px rgba(255, 107, 107, 0.6);
 }
 
 .add-to-cart-btn:hover {
   background: #ff4757;
   transform: scale(1.05);
-  box-shadow: 0 0 15px rgba(255,107,107,1);
+  box-shadow: 0 0 16px rgba(255, 107, 107, 1);
 }
-/* Toast general styling */
+
+/* =========================
+   TOAST STYLES
+========================= */
+
 .my-toast {
-  background-color: #fff;       /* background */
-  color: #333;                  /* text color */
-  border: 1px solid #333;       /* border */
+  background-color: #ffffff;
+  color: #333333;
+  border: 1px solid #333333;
   border-radius: 8px;
   padding: 12px 16px;
   font-size: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
 }
 
-/* Content inside toast */
 .toast-content {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-/* Login button inside toast */
 .toast-login-btn {
   background-color: #007bff;
-  color: #fff;
+  color: #ffffff;
   border: none;
   border-radius: 4px;
   padding: 4px 10px;
@@ -269,8 +142,35 @@ body.dark .product-card p {
 .toast-login-btn:hover {
   background-color: #0056b3;
 }
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark .products-container {
+  background: #0f172a;
+}
+
+body.dark .product-card {
+  background: #1f2937;
+  color: #e5e7eb;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+body.dark .product-card h3 {
+  color: #f9fafb;
+}
+
+body.dark .price {
+  color: #f9a8d4;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
 @media (max-width: 768px) {
-  .product-card img {
-    height: 200px; /* smaller image height */
+  .image-wrapper {
+    height: 200px;
   }
 }
