@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import QRCode from "qrcode.react";
 
-export default function QRCodeWithLogo() {
+export default function QRCodeWithLogo({ size = 220 }) {
   const qrRef = useRef();
   const websiteURL = "https://mayoskids.vercel.app";
   const logoURL = "/mayoskids.png"; // your logo in public folder
@@ -12,12 +12,13 @@ export default function QRCodeWithLogo() {
     const img = new Image();
     img.src = logoURL;
     img.onload = () => {
-      const logoSize = canvas.width * 0.2; // 20% of QR width
+      // Logo takes 20% of QR code size
+      const logoSize = size * 0.2;
       const x = (canvas.width - logoSize) / 2;
       const y = (canvas.height - logoSize) / 2;
       ctx.drawImage(img, x, y, logoSize, logoSize);
     };
-  }, []);
+  }, [size]);
 
   const downloadQR = () => {
     const canvas = qrRef.current.querySelector("canvas");
@@ -46,7 +47,7 @@ export default function QRCodeWithLogo() {
       >
         <QRCode
           value={websiteURL}
-          size={220}
+          size={size}
           bgColor="#ffffff"
           fgColor="#6a0dad"
           level="H"
