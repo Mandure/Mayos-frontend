@@ -28,7 +28,12 @@
   box-shadow: 0 6px 18px rgba(0,0,0,0.15);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;       /* ✅ prevent image overflow */
+  height: 100%;           /* optional if grid items should be same height */
 }
+
 
 .product-card:hover {
   transform: translateY(-6px);
@@ -42,6 +47,7 @@
   object-fit: cover;    /* crop, no stretching */
   border-radius: 14px;
   margin-bottom: 10px;
+  display: block;       /* ✅ make image respect container */
 }
 
 /* PRODUCT INFO */

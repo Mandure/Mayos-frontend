@@ -28,11 +28,11 @@ export default function AdminProducts() {
     price: "",
     description: "",
     image: null,          // cropped image
-    originalImage: null,  // original file
+    originalImage: null,  // original file for product detail
     imageUrl: "",         // optional Cloudinary URL
   });
 
-  /* ================= LOAD PRODUCTS ================= */
+  // Load products
   const loadProducts = async () => {
     const data = await getAdminProducts();
     setProducts(data);
@@ -42,24 +42,21 @@ export default function AdminProducts() {
     loadProducts();
   }, []);
 
-  /* ================= HANDLE INPUT ================= */
+  // Handle input changes
   const handleChange = (e) => {
     const { name, files, type, value } = e.target;
 
     if (type === "file" && files && files[0]) {
       const file = files[0];
-      setTempFile(file);                        // for cropper
-      setForm((prev) => ({ ...prev, originalImage: file })); // store original
-      setShowCropper(true);                     // open cropper modal
+      setTempFile(file);                        
+      setForm((prev) => ({ ...prev, originalImage: file })); 
+      setShowCropper(true);                     
     } else {
-      setForm((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
+      setForm((prev) => ({ ...prev, [name]: value }));
     }
   };
 
-  /* ================= CREATE / UPDATE ================= */
+  // Submit create/update
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -70,10 +67,10 @@ export default function AdminProducts() {
     const fd = new FormData();
     fd.append("name", form.name);
     fd.append("price", form.price);
-    fd.append("description", form.description);
+    fd.append("description", form.description || "");
 
-    if (form.image) fd.append("image", form.image); // cropped for admin cards
-    if (form.originalImage) fd.append("originalImage", form.originalImage); // full image
+    if (form.image) fd.append("image", form.image); 
+    if (form.originalImage) fd.append("originalImage", form.originalImage); 
     else if (form.imageUrl) fd.append("imageUrl", form.imageUrl);
 
     try {
@@ -83,14 +80,7 @@ export default function AdminProducts() {
         await createProduct(fd);
       }
 
-      setForm({
-        name: "",
-        price: "",
-        description: "",
-        image: null,
-        originalImage: null,
-        imageUrl: "",
-      });
+      setForm({ name: "", price: "", description: "", image: null, originalImage: null, imageUrl: "" });
       setEditingId(null);
       loadProducts();
     } catch (err) {
@@ -99,7 +89,7 @@ export default function AdminProducts() {
     }
   };
 
-  /* ================= EDIT ================= */
+  // Edit product
   const handleEdit = (p) => {
     setEditingId(p._id);
     setForm({
@@ -112,14 +102,13 @@ export default function AdminProducts() {
     });
   };
 
-  /* ================= DELETE ================= */
+  // Delete product
   const handleDelete = async (id) => {
     if (!window.confirm("Delete product?")) return;
     await deleteProduct(id);
     loadProducts();
   };
 
-  /* ================= SEARCH ================= */
   const filtered = products.filter((p) =>
     p.name.toLowerCase().includes(search.toLowerCase())
   );
@@ -128,33 +117,12 @@ export default function AdminProducts() {
     <div className="admin-container">
       <h2>Admin Products</h2>
 
-      {/* FORM */}
       <form onSubmit={handleSubmit} className="admin-form">
-        <input
-          name="name"
-          placeholder="Product name"
-          value={form.name}
-          onChange={handleChange}
-          required
-        />
-        <input
-          name="price"
-          type="number"
-          placeholder="Price"
-          value={form.price}
-          onChange={handleChange}
-          required
-        />
+        <input name="name" placeholder="Product name" value={form.name} onChange={handleChange} required />
+        <input name="price" type="number" placeholder="Price" value={form.price} onChange={handleChange} required />
 
-        {/* FILE UPLOAD */}
-        <input
-          type="file"
-          name="image"
-          accept="image/*"
-          onChange={handleChange}
-        />
+        <input type="file" name="image" accept="image/*" onChange={handleChange} />
 
-        {/* CROP MODAL */}
         {showCropper && tempFile && (
           <div className="cropper-modal">
             <div className="cropper-container">
@@ -165,68 +133,29 @@ export default function AdminProducts() {
                 aspect={4 / 3}
                 onCropChange={setCrop}
                 onZoomChange={setZoom}
-                onCropComplete={(croppedArea, croppedAreaPixels) =>
-                  setCroppedAreaPixels(croppedAreaPixels)
-                }
+                onCropComplete={(_, croppedPixels) => setCroppedAreaPixels(croppedPixels)}
               />
             </div>
             <div className="cropper-actions">
-              <button
-                type="button"
-                onClick={async () => {
-                  const croppedFile = await cropProductImage(
-                    URL.createObjectURL(tempFile),
-                    croppedAreaPixels
-                  );
-                  setForm((prev) => ({ ...prev, image: croppedFile }));
-                  setShowCropper(false);
-                  setTempFile(null);
-                }}
-              >
-                Save Crop
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowCropper(false);
-                  setTempFile(null);
-                }}
-              >
-                Cancel
-              </button>
+              <button type="button" onClick={async () => {
+                const croppedFile = await cropProductImage(URL.createObjectURL(tempFile), croppedAreaPixels);
+                setForm((prev) => ({ ...prev, image: croppedFile }));
+                setShowCropper(false);
+                setTempFile(null);
+              }}>Save Crop</button>
+              <button type="button" onClick={() => { setShowCropper(false); setTempFile(null); }}>Cancel</button>
             </div>
           </div>
         )}
 
-        {/* CLOUDINARY URL */}
-        <input
-          name="imageUrl"
-          placeholder="Or paste Cloudinary image URL"
-          value={form.imageUrl}
-          onChange={handleChange}
-        />
+        <input name="imageUrl" placeholder="Or paste Cloudinary image URL" value={form.imageUrl} onChange={handleChange} />
+        <textarea name="description" placeholder="Description" value={form.description} onChange={handleChange} />
 
-        <textarea
-          name="description"
-          placeholder="Description"
-          value={form.description}
-          onChange={handleChange}
-        />
-
-        <button type="submit">
-          {editingId ? "Update Product" : "Add Product"}
-        </button>
+        <button type="submit">{editingId ? "Update Product" : "Add Product"}</button>
       </form>
 
-      {/* SEARCH */}
-      <input
-        className="search-input"
-        placeholder="Search product..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
+      <input className="search-input" placeholder="Search product..." value={search} onChange={(e) => setSearch(e.target.value)} />
 
-      {/* PRODUCT LIST */}
       <div className="admin-grid">
         {filtered.map((p) => (
           <div key={p._id} className="admin-card">
@@ -235,9 +164,7 @@ export default function AdminProducts() {
             <p>{p.price} ETB</p>
             <div className="admin-actions">
               <button onClick={() => handleEdit(p)}>Edit</button>
-              <button className="danger" onClick={() => handleDelete(p._id)}>
-                Delete
-              </button>
+              <button className="danger" onClick={() => handleDelete(p._id)}>Delete</button>
             </div>
           </div>
         ))}
