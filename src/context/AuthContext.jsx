@@ -40,6 +40,11 @@ export default function AuthProvider({ children }) {
     }
   }, []);
 
+/* ================= RESEND REGISTER OTP ================= */
+const resendRegisterOtp = async (email) => {
+  return axios.post(`${API}/register/resend-otp`, { email });
+};
+
   /* ================= GOOGLE LOGIN ================= */
   const loginWithGoogle = async () => {
     setLoading(true);
@@ -130,6 +135,7 @@ export default function AuthProvider({ children }) {
     updateUser,     // ✅ BETTER (recommended)
     loading,
     loginWithGoogle,
+    resendRegisterOtp,
     registerWithEmail,
     verifyRegisterOtp,
     sendLoginOtp,
@@ -137,7 +143,6 @@ export default function AuthProvider({ children }) {
     logout,
   }}
 >
-
       {children}
     </AuthContext.Provider>
   );

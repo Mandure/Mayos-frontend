@@ -53,8 +53,7 @@ export default function Register({ darkMode }) {
     setLoading(true);
     try {
       await registerWithEmail(name, email, password);
-      sessionStorage.setItem("otp_email", email);
-      sessionStorage.setItem("otp_mode", "register");
+      
       navigate("/otp-verify");
     } catch (err) {
       setError(err?.response?.data?.message || "Registration failed");

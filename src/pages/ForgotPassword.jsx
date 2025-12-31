@@ -17,6 +17,7 @@ export default function ForgotPassword() {
   const [shake, setShake] = useState(false);
 
   const inputsRef = useRef([]);
+  const API = "https://mayos-backend.onrender.com/api/auth";
 
   const triggerShake = () => {
     setShake(true);
@@ -25,27 +26,19 @@ export default function ForgotPassword() {
 
   /* ---------------- SEND OTP ---------------- */
   const sendOtp = async () => {
-    if (!email) {
-      setError("Enter your email");
-      triggerShake();
-      return;
-    }
+  if (!email) return setError("Enter your email");
 
-    try {
-      setLoading(true);
-      await axios.post(
-        "http://localhost:5000/api/auth/password-reset/request",
-        { email }
-      );
-      setStep(2);
-      setError("");
-    } catch (err) {
-      setError(err?.response?.data?.message || "Failed to send OTP");
-      triggerShake();
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    setLoading(true);
+    await axios.post(`${API}/password-reset/request`, { email });
+    setStep(2);
+    setError("");
+  } catch (err) {
+    setError(err?.response?.data?.message || "Failed to send OTP");
+  } finally {
+    setLoading(false);
+  }
+};
 
   /* ---------------- OTP CHANGE ---------------- */
   const handleOtpChange = (value, index) => {
@@ -83,29 +76,28 @@ export default function ForgotPassword() {
 
   /* ---------------- RESET PASSWORD ---------------- */
   const resetPassword = async () => {
-    const code = otp.join("");
-    if (code.length !== 6 || !password) {
-      setError("Enter OTP and new password");
-      triggerShake();
-      return;
-    }
+  const code = otp.join("");
+  if (code.length !== 6 || !password) {
+    setError("Enter OTP and new password");
+    return;
+  }
 
-    try {
-      setLoading(true);
-      await axios.post(
-        "http://localhost:5000/api/auth/password-reset/confirm",
-        { email, otp: code, newPassword: password }
-      );
+  try {
+    setLoading(true);
+    await axios.post(`${API}/password-reset/confirm`, {
+      email,
+      otp: code,
+      newPassword: password,
+    });
 
-      setSuccess(true);
-      setTimeout(() => navigate("/login"), 1400);
-    } catch (err) {
-      setError(err?.response?.data?.message || "OTP expired");
-      triggerShake();
-    } finally {
-      setLoading(false);
-    }
-  };
+    setSuccess(true);
+    setTimeout(() => navigate("/login"), 1500);
+  } catch (err) {
+    setError(err?.response?.data?.message || "OTP expired");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="auth-page">

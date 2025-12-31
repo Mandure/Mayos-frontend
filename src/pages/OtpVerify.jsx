@@ -8,7 +8,7 @@ const OTP_DURATION = 60;
 const MAX_RESEND = 5;
 
 export default function OtpVerify({ darkMode }) {
-  const { verifyRegisterOtp, verifyLoginOtp, sendLoginOtp } = useContext(AuthContext);
+  const { verifyRegisterOtp, verifyLoginOtp, sendLoginOtp , resendRegisterOtp,} = useContext(AuthContext);
   const navigate = useNavigate();
 
   const email = sessionStorage.getItem("otp_email");
@@ -101,7 +101,7 @@ export default function OtpVerify({ darkMode }) {
 
   try {
     if (mode === "register") {
-      await registerWithEmail("", email, ""); // resend only
+      await resendRegisterOtp(email); // ✅ CORRECT
     } else {
       await sendLoginOtp(email);
     }
