@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { FaTiktok, FaTelegramPlane, FaMapMarkerAlt, FaInstagram } from "react-icons/fa";
 import QRCodeWithCircularLogo from "../components/QRCodeWithCircularLogo";
 import "../styles/About.css";
+import { AuthContext } from "../context/AuthContext";
 
 export default function About({ theme }) {
   const [animate, setAnimate] = useState(false);
@@ -9,7 +10,7 @@ export default function About({ theme }) {
   useEffect(() => {
     setAnimate(true);
   }, []);
-
+ const { user } = useContext(AuthContext);
   return (
     <div className={`about-page ${theme === "dark" ? "dark" : ""}`}>
       <div className={`anim-wrapper heading ${animate ? "active" : ""}`}>
@@ -68,7 +69,12 @@ export default function About({ theme }) {
             <FaInstagram /> Contact Developer
           </a>
         </div>
-         <QRCodeWithCircularLogo size={200} />
+   {/* ✅ Pass user from context */}
+        <QRCodeWithCircularLogo
+          size={200}
+          user={user}
+          defaultAvatar="/mayoskids.png"
+        />
       </div>
     </div>
   );

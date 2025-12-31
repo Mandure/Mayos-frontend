@@ -1,51 +1,71 @@
+// src/components/QRCodeWithCircularLogo.jsx
 import React, { useEffect, useRef } from "react";
-import QRCode from "qrcode.react";
+import QRCode from "qrcode";
 
-export default function QRCodeWithCircularLogo({ size = 220 }) {
-  const qrRef = useRef();
+export default function QRCodeWithCircularLogo({ size = 220, user, defaultAvatar }) {
+  const canvasRef = useRef();
   const websiteURL = "https://mayoskids.vercel.app";
-  const logoURL = "/mayoskids.png"; // logo in public folder
+  const logoURL = user?.profilePic || defaultAvatar;
 
   useEffect(() => {
-    const canvas = qrRef.current.querySelector("canvas");
-    const ctx = canvas.getContext("2d");
-    const img = new Image();
-    img.src = logoURL;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
 
-    img.onload = () => {
-      const logoSize = size * 0.2; // logo is 20% of QR
-      const x = (canvas.width - logoSize) / 2;
-      const y = (canvas.height - logoSize) / 2;
+    // Draw QR code on canvas
+    QRCode.toCanvas(
+      canvas,
+      websiteURL,
+      {
+        width: size,
+        margin: 2,
+        color: { dark: "#6a0dad", light: "#ffffff" },
+      },
+      function (error) {
+        if (error) {
+          console.error(error);
+          return;
+        }
 
-      // Draw circular background behind logo
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(x + logoSize / 2, y + logoSize / 2, logoSize / 2 + 4, 0, 2 * Math.PI);
-      ctx.fillStyle = "#fff";
-      ctx.fill();
-      ctx.closePath();
-      ctx.restore();
+        // Draw logo after QR is ready
+        const ctx = canvas.getContext("2d");
+        const img = new Image();
+        img.src = logoURL;
+        img.crossOrigin = "anonymous"; // avoid CORS issues
 
-      // Draw logo
-      ctx.drawImage(img, x, y, logoSize, logoSize);
+        img.onload = () => {
+          const logoSize = size * 0.2;
+          const x = (canvas.width - logoSize) / 2;
+          const y = (canvas.height - logoSize) / 2;
 
-      // Optional: Add subtle border around logo
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(x + logoSize / 2, y + logoSize / 2, logoSize / 2 + 4, 0, 2 * Math.PI);
-      ctx.strokeStyle = "#6a0dad";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.closePath();
-      ctx.restore();
-    };
-  }, [size]);
+          // Circular white background behind logo
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x + logoSize / 2, y + logoSize / 2, logoSize / 2 + 4, 0, 2 * Math.PI);
+          ctx.fillStyle = "#fff";
+          ctx.fill();
+          ctx.closePath();
+          ctx.restore();
+
+          // Draw logo
+          ctx.drawImage(img, x, y, logoSize, logoSize);
+
+          // Optional border
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x + logoSize / 2, y + logoSize / 2, logoSize / 2 + 4, 0, 2 * Math.PI);
+          ctx.strokeStyle = "#6a0dad";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.closePath();
+          ctx.restore();
+        };
+      }
+    );
+  }, [size, websiteURL, logoURL]); // ✅ include logoURL to update when user changes
 
   const downloadQR = () => {
-    const canvas = qrRef.current.querySelector("canvas");
-    const pngUrl = canvas
-      .toDataURL("image/png")
-      .replace("image/png", "image/octet-stream");
+    const canvas = canvasRef.current;
+    const pngUrl = canvas.toDataURL("image/png").replace("image/png", "image/octet-stream");
     const downloadLink = document.createElement("a");
     downloadLink.href = pngUrl;
     downloadLink.download = "mayoskids_qr.png";
@@ -57,26 +77,14 @@ export default function QRCodeWithCircularLogo({ size = 220 }) {
   return (
     <div style={{ textAlign: "center", marginTop: "40px" }}>
       <h3>Scan QR code to visit Mayos Kids</h3>
-      <div
-        ref={qrRef}
+      <canvas
+        ref={canvasRef}
         style={{
-          display: "inline-block",
-          padding: "16px",
-          background: "#fff",
           borderRadius: "16px",
+          background: "#fff",
+          padding: "16px",
         }}
-      >
-        <QRCode
-          value={websiteURL}
-          size={size}
-          bgColor="#ffffff"
-          fgColor="#6a0dad"
-          level="H"
-          includeMargin={true}
-          style={{ borderRadius: "16px" }} // optional rounded edges
-        />
-      </div>
-
+      />
       <div style={{ marginTop: "20px" }}>
         <button
           onClick={downloadQR}
