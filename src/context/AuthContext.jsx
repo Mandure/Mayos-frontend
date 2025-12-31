@@ -94,9 +94,12 @@ const resendRegisterOtp = async (email) => {
   };
 
   /* ================= LOGIN WITH EMAIL OTP ================= */
-  const sendLoginOtp = async (email) => {
-    return axios.post(`${API}/send-otp`, { email });
-  };
+const sendLoginOtp = async (email) => {
+  return axios.post(`${API}/send-otp`, {
+    email,
+    mode: "login", // 🔹 add this
+  });
+};
 
   const verifyLoginOtp = async (email, otp) => {
     const res = await axios.post(`${API}/verify-otp`, { email, otp });

@@ -15,9 +15,20 @@ export default function ForgotPassword() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [shake, setShake] = useState(false);
-
+  
   const inputsRef = useRef([]);
   const API = "https://mayos-backend.onrender.com/api/auth";
+
+const validatePassword = (password) => {
+  if (!password) return "Password is required";
+  if (password.length !== 6) return "Password must be exactly 6 characters";
+  if (!/[A-Z]/.test(password)) return "Password must contain an uppercase letter";
+  if (!/[a-z]/.test(password)) return "Password must contain a lowercase letter";
+  if (!/[0-9]/.test(password)) return "Password must contain a number";
+  if (!/[!@#$%^&*]/.test(password)) return "Password must contain a special character (!@#$%^&*)";
+  return null;
+};
+
 
   const triggerShake = () => {
     setShake(true);
@@ -77,10 +88,15 @@ export default function ForgotPassword() {
   /* ---------------- RESET PASSWORD ---------------- */
   const resetPassword = async () => {
   const code = otp.join("");
-  if (code.length !== 6 || !password) {
-    setError("Enter OTP and new password");
-    return;
-  }
+  const passwordError = validatePassword(password);
+if (code.length !== 6) {
+  setError("Enter a 6-digit OTP");
+  return;
+}
+if (passwordError) {
+  setError(passwordError);
+  return;
+}
 
   try {
     setLoading(true);
