@@ -1,5 +1,5 @@
 // src/pages/ForgotPassword.jsx
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "../styles/Auth.css";
@@ -19,16 +19,23 @@ export default function ForgotPassword() {
   const inputsRef = useRef([]);
   const API = "https://mayos-backend.onrender.com/api/auth";
 
-const validatePassword = (password) => {
-  if (!password) return "Password is required";
-  if (password.length !== 6) return "Password must be exactly 6 characters";
-  if (!/[A-Z]/.test(password)) return "Password must contain an uppercase letter";
-  if (!/[a-z]/.test(password)) return "Password must contain a lowercase letter";
-  if (!/[0-9]/.test(password)) return "Password must contain a number";
-  if (!/[!@#$%^&*]/.test(password)) return "Password must contain a special character (!@#$%^&*)";
-  return null;
-};
+const [rules, setRules] = useState({
+  uppercase: false,
+  lowercase: false,
+  number: false,
+  special: false,
+  minLength: false,
+});
 
+useEffect(() => {
+  setRules({
+    uppercase: /[A-Z]/.test(password),
+    lowercase: /[a-z]/.test(password),
+    number: /[0-9]/.test(password),
+    special: /[!@#$%^&*(),.?":{}|<>]/.test(password),
+    minLength: password.length >= 6,
+  });
+}, [password]);
 
   const triggerShake = () => {
     setShake(true);
@@ -85,18 +92,33 @@ const validatePassword = (password) => {
     inputsRef.current[nextIndex]?.focus();
   };
 
+  const validatePassword = (password) => {
+  if (password.length < 6) return "Password must be at least 6 characters";
+  if (!/[A-Z]/.test(password)) return "Password must contain an uppercase letter";
+  if (!/[a-z]/.test(password)) return "Password must contain a lowercase letter";
+  if (!/[0-9]/.test(password)) return "Password must contain a number";
+  if (!/[!@#$%^&*(),.?":{}|<>]/.test(password))
+    return "Password must contain a special character";
+  return "";
+};
+
+
   /* ---------------- RESET PASSWORD ---------------- */
   const resetPassword = async () => {
   const code = otp.join("");
   const passwordError = validatePassword(password);
 if (code.length !== 6) {
   setError("Enter a 6-digit OTP");
+  triggerShake();
   return;
 }
+
 if (passwordError) {
   setError(passwordError);
+  triggerShake();
   return;
 }
+
 
   try {
     setLoading(true);
@@ -114,6 +136,12 @@ if (passwordError) {
     setLoading(false);
   }
 };
+
+const renderRule = (label, valid) => (
+  <small className={valid ? "valid" : ""}>
+    {valid ? "✔" : "✖"} {label}
+  </small>
+);
 
   return (
     <div className="auth-page">
@@ -157,8 +185,22 @@ if (passwordError) {
               type="password"
               placeholder="New password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => {
+  setPassword(e.target.value);
+  setError("");
+}}
+
             />
+
+            
+
+            <div className="password-rules">
+  {renderRule("At least 1 uppercase", rules.uppercase)}
+  {renderRule("At least 1 lowercase", rules.lowercase)}
+  {renderRule("At least 1 number", rules.number)}
+  {renderRule("At least 1 special character (!@#$%^&*)", rules.special)}
+  {renderRule("Minimum 6 characters", rules.minLength)}
+</div>
 
             {error && <p className="error">{error}</p>}
             {success && <p className="success">Password updated ✓</p>}
