@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState , useContext} from "react";
 import { FaTiktok, FaTelegramPlane, FaMapMarkerAlt, FaInstagram } from "react-icons/fa";
 import QRCodeWithCircularLogo from "../components/QRCodeWithCircularLogo";
 import "../styles/About.css";
@@ -6,11 +6,11 @@ import { AuthContext } from "../context/AuthContext";
 
 export default function About({ theme }) {
   const [animate, setAnimate] = useState(false);
-
+   const { user } = useContext(AuthContext);
   useEffect(() => {
     setAnimate(true);
   }, []);
- const { user } = useContext(AuthContext);
+
   return (
     <div className={`about-page ${theme === "dark" ? "dark" : ""}`}>
       <div className={`anim-wrapper heading ${animate ? "active" : ""}`}>
