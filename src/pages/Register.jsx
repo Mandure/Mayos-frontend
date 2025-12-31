@@ -35,53 +35,34 @@ export default function Register({ darkMode }) {
   }, [password]);
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
-  setError(""); // reset error
+    e.preventDefault();
+    setError("");
 
-  // ---------------- VALIDATION ----------------
-  if (password !== confirm) {
-    setError("Passwords do not match");
-    triggerShake();
-    return;
-  }
-
-  if (!Object.values(rules).every(Boolean)) {
-    setError("Password does not meet all requirements");
-    triggerShake();
-    return;
-  }
-
-  setLoading(true);
-
-  try {
-    // ---------------- SEND TO BACKEND ----------------
-    const res = await fetch("https://mayos-backend.onrender.com/api/auth/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password }),
-    });
-
-    const data = await res.json();
-    console.log("Backend response:", data); // <-- check response
-
-    // ---------------- HANDLE BACKEND ERRORS ----------------
-    if (!res.ok) {
-      setError(data.message || "Registration failed");
+    if (password !== confirm) {
+      setError("Passwords do not match");
       triggerShake();
       return;
     }
 
-    // ---------------- SUCCESS ----------------
-    navigate("/otp-verify");
+    if (!Object.values(rules).every(Boolean)) {
+      setError("Password does not meet all requirements");
+      triggerShake();
+      return;
+    }
 
-  } catch (err) {
-    console.error("Registration error:", err);
-    setError("Registration failed");
-    triggerShake();
-  } finally {
-    setLoading(false);
-  }
-};
+    setLoading(true);
+    try {
+      await registerWithEmail(name, email, password);
+      sessionStorage.setItem("otp_email", email);
+      sessionStorage.setItem("otp_mode", "register");
+      navigate("/otp-verify");
+    } catch (err) {
+      setError(err?.response?.data?.message || "Registration failed");
+      triggerShake();
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const triggerShake = () => {
     if (!formRef.current) return;
