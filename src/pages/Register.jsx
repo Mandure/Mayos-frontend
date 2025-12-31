@@ -36,13 +36,9 @@ export default function Register({ darkMode }) {
 
   const handleSubmit = async (e) => {
   e.preventDefault();
+  setError(""); // reset error
 
-  const name = formName;
-  const email = formEmail;
-  const password = formPassword;
-
-  setError("");
-
+  // ---------------- VALIDATION ----------------
   if (password !== confirm) {
     setError("Passwords do not match");
     triggerShake();
@@ -56,8 +52,9 @@ export default function Register({ darkMode }) {
   }
 
   setLoading(true);
+
   try {
-    // Call the backend and log full response for debugging
+    // ---------------- SEND TO BACKEND ----------------
     const res = await fetch("https://mayos-backend.onrender.com/api/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -65,18 +62,20 @@ export default function Register({ darkMode }) {
     });
 
     const data = await res.json();
-    console.log("Backend response:", data); // <-- this will show the actual error
+    console.log("Backend response:", data); // <-- check response
 
+    // ---------------- HANDLE BACKEND ERRORS ----------------
     if (!res.ok) {
       setError(data.message || "Registration failed");
       triggerShake();
       return;
     }
 
-    // Only navigate if registration succeeded
+    // ---------------- SUCCESS ----------------
     navigate("/otp-verify");
+
   } catch (err) {
-    console.error("Fetch error:", err);
+    console.error("Registration error:", err);
     setError("Registration failed");
     triggerShake();
   } finally {
