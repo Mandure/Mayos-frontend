@@ -35,33 +35,54 @@ export default function Register({ darkMode }) {
   }, [password]);
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
+  e.preventDefault();
 
-    if (password !== confirm) {
-      setError("Passwords do not match");
+  const name = formName;
+  const email = formEmail;
+  const password = formPassword;
+
+  setError("");
+
+  if (password !== confirm) {
+    setError("Passwords do not match");
+    triggerShake();
+    return;
+  }
+
+  if (!Object.values(rules).every(Boolean)) {
+    setError("Password does not meet all requirements");
+    triggerShake();
+    return;
+  }
+
+  setLoading(true);
+  try {
+    // Call the backend and log full response for debugging
+    const res = await fetch("https://mayos-backend.onrender.com/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, password }),
+    });
+
+    const data = await res.json();
+    console.log("Backend response:", data); // <-- this will show the actual error
+
+    if (!res.ok) {
+      setError(data.message || "Registration failed");
       triggerShake();
       return;
     }
 
-    if (!Object.values(rules).every(Boolean)) {
-      setError("Password does not meet all requirements");
-      triggerShake();
-      return;
-    }
-
-    setLoading(true);
-    try {
-      await registerWithEmail(name, email, password);
-      
-      navigate("/otp-verify");
-    } catch (err) {
-      setError(err?.response?.data?.message || "Registration failed");
-      triggerShake();
-    } finally {
-      setLoading(false);
-    }
-  };
+    // Only navigate if registration succeeded
+    navigate("/otp-verify");
+  } catch (err) {
+    console.error("Fetch error:", err);
+    setError("Registration failed");
+    triggerShake();
+  } finally {
+    setLoading(false);
+  }
+};
 
   const triggerShake = () => {
     if (!formRef.current) return;
