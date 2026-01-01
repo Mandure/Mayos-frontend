@@ -58,6 +58,20 @@ useEffect(() => {
   }
 };
 
+
+/*----------------RESEND OTP-------------------- */
+const resendOtp = async () => {
+  try {
+    setLoading(true);
+    await axios.post(`${API}/password-reset/request`, { email });
+    setError("");
+  } catch (err) {
+    setError("Failed to resend OTP");
+  } finally {
+    setLoading(false);
+  }
+};
+
   /* ---------------- OTP CHANGE ---------------- */
   const handleOtpChange = (value, index) => {
     if (!/^\d?$/.test(value)) return;
@@ -193,25 +207,33 @@ const renderRule = (label, valid) => (
             />
 
             
-
-            <div className="password-rules">
-  {renderRule("At least 1 uppercase", rules.uppercase)}
-  {renderRule("At least 1 lowercase", rules.lowercase)}
-  {renderRule("At least 1 number", rules.number)}
-  {renderRule("At least 1 special character (!@#$%^&*)", rules.special)}
-  {renderRule("Minimum 6 characters", rules.minLength)}
-</div>
+{password && (
+  <div className="password-rules">
+    {renderRule("At least 1 uppercase", rules.uppercase)}
+    {renderRule("At least 1 lowercase", rules.lowercase)}
+    {renderRule("At least 1 number", rules.number)}
+    {renderRule("At least 1 special character (!@#$%^&*)", rules.special)}
+    {renderRule("Minimum 6 characters", rules.minLength)}
+  </div>
+)}
 
             {error && <p className="error">{error}</p>}
             {success && <p className="success">Password updated ✓</p>}
 
-            <button
-              className="primary-btn"
-              onClick={resetPassword}
-              disabled={loading}
-            >
-              {loading ? "Updating..." : "Update Password"}
+            <button className="resend-link" onClick={resendOtp} disabled={loading}>
+            Resend OTP
+           </button>
+
+           <button
+             className="primary-btn"
+             onClick={resetPassword}
+             disabled={loading}
+                                     >
+             {loading ? "Updating..." : "Update Password"}
             </button>
+
+
+
           </>
         )}
       </div>
