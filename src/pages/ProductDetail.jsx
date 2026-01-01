@@ -50,10 +50,9 @@ export default function ProductDetail() {
           style={{ cursor: "zoom-in" }}
         >
           <img
-            src={displayImage}
-            alt={product.name}
-            onContextMenu={(e) => e.preventDefault()} // disable right-click
-          />
+          src={product.originalImage || product.image}
+          alt={product.name}
+        />
         </div>
 
         {/* INFO */}

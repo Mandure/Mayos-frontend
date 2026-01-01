@@ -1,3 +1,4 @@
+//pages/AdminProduct.jsx
 import { useEffect, useState } from "react";
 import Cropper from "react-easy-crop";
 import cropProductImage from "../utils/cropProductImage";
@@ -246,15 +247,21 @@ export default function AdminProducts() {
         </button>
 
         {/* Preview */}
-        {form.image && !showCropper && (
-          <img
-            src={URL.createObjectURL(form.image)}
-            alt="Cropped Preview"
-            className="preview-img"
-          />
-        )}
-      </form>
+        {form.image && (
+  <>
+    <p>Cropped</p>
+    <img src={URL.createObjectURL(form.image)} />
+  </>
+)}
 
+{tempFile && (
+  <>
+    <p>Original</p>
+    <img src={URL.createObjectURL(tempFile)} />
+  </>
+)}
+
+</form>
       {/* SEARCH */}
       <input
         className="search-input"

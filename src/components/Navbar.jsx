@@ -27,8 +27,9 @@ export default function Navbar({ theme, setTheme }) {
 
   return (
     <header className={`navbar ${theme === "dark" ? "dark" : ""}`}>
-      <div className="nav-inner">
 
+      <div className="nav-inner">
+      
         {/* LOGO */}
         <Link to="/" className="nav-logo">Mayos Kids</Link>
 
@@ -64,7 +65,7 @@ export default function Navbar({ theme, setTheme }) {
               <button className="login-btn">Login</button>
             </Link>
           )}
-          
+            
           {user && (
             <div className="profile-wrapper">
               <img
