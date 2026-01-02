@@ -76,7 +76,7 @@ export default function ProductDetail() {
       >
         <img
           src={displayImage}
-          alt={product.name}
+          alt={product.originalImage || product.name}
           style={{ width: "100%", height: "auto" }}
           onContextMenu={(e) => e.preventDefault()}
         />
