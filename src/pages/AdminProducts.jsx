@@ -165,12 +165,12 @@ export default function AdminProducts() {
           onChange={handleChange}
         />
 
-  {/* Cropper Modal */}
-{showCropper && tempFile && (
-  <div className="cropper-modal">
-    <div className="cropper-container">
-      <Cropper
-        image={URL.createObjectURL(tempFile)} // original file
+        {/* Cropper Modal */}
+        {showCropper && tempFile && (
+          <div className="cropper-modal">
+            <div className="cropper-container">
+              <Cropper
+  image={URL.createObjectURL(tempFile)}
         crop={crop}
         zoom={zoom}
         aspect={1}
@@ -183,56 +183,50 @@ export default function AdminProducts() {
         restrictPosition={false}
       />
 
-      {/* Buttons stay inside the modal */}
-      <div className="cropper-actions">
-        <button
-          type="button"
-          onClick={async () => {
-            if (!tempFile) return;
+            </div>
 
-            // Keep original for upload
-            const originalFile = tempFile;
+            <div className="cropper-actions">
+              <button
+  type="button"
+  onClick={async () => {
+    const img = new Image();
+    img.src = URL.createObjectURL(tempFile);
 
-            const objectUrl = URL.createObjectURL(tempFile);
-            const img = new Image();
-            img.src = objectUrl;
+    img.onload = async () => {
+      // 🟢 If image already 800x800 → skip cropping
+      if (img.width === 800 && img.height === 800) {
+        setForm((prev) => ({
+          ...prev,
+          image: tempFile,
+        }));
+      } else {
+        // 🟡 Crop + resize
+        const croppedFile = await cropProductImage(
+          img.src,
+          croppedAreaPixels
+        );
+        setForm((prev) => ({ ...prev, image: croppedFile }));
+      }
 
-            img.onload = async () => {
-              URL.revokeObjectURL(objectUrl); // free memory
+      setShowCropper(false);
+    };
+  }}
+>
+  Save Crop
+</button>
 
-              // If image already 800x800 → skip cropping
-              if (img.width === 800 && img.height === 800) {
-                setForm((prev) => ({ ...prev, image: originalFile }));
-              } else {
-                const croppedFile = await cropProductImage(img.src, croppedAreaPixels);
-                setForm((prev) => ({ ...prev, image: croppedFile }));
-              }
-
-              // Show cropped in admin panel
-              setShowCropper(false);
-
-              // DO NOT clear tempFile yet, keep original for upload
-            };
-          }}
-        >
-          Save Crop
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            setShowCropper(false);
-            setTempFile(null); // cancel cropping: discard tempFile
-          }}
-        >
-          Cancel
-        </button>
-      </div>
-    </div>
-  </div>
-)}
-
-
+              <button
+                type="button"
+                onClick={() => {
+                  setShowCropper(false);
+                  setTempFile(null);
+                }}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Cloudinary URL */}
         <input
