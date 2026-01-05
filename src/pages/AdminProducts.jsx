@@ -21,7 +21,7 @@ export default function AdminProducts() {
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
   const [showCropper, setShowCropper] = useState(false);
   const [tempFile, setTempFile] = useState(null);
-
+  const [cropImageUrl, setCropImageUrl] = useState(null);
   // Form
   const [form, setForm] = useState({
     name: "",
@@ -49,15 +49,19 @@ export default function AdminProducts() {
   const handleChange = (e) => {
     const { name, type, files, value } = e.target;
 
-    if (type === "file" && files && files[0]) {
+   if (type === "file" && files && files[0]) {
   setTempFile(files[0]);
 
-  // RESET cropper state ✅
+  // ✅ Create stable object URL for cropper
+  setCropImageUrl(URL.createObjectURL(files[0]));
+
+  // Reset cropper
   setCrop({ x: 0, y: 0 });
   setZoom(1);
   setCroppedAreaPixels(null);
 
   setShowCropper(true);
+   
 } else {
       setForm((prev) => ({
         ...prev,
@@ -166,23 +170,24 @@ export default function AdminProducts() {
         />
 
         {/* Cropper Modal */}
-        {showCropper && tempFile && (
-          <div className="cropper-modal">
-            <div className="cropper-container">
-              <Cropper
-  image={URL.createObjectURL(tempFile)}
-  crop={crop}
-  zoom={zoom}
-  aspect={1}          // ✅ MUST be 1:1
-  zoomWithScroll={false}
-  onCropChange={setCrop}
-  onZoomChange={setZoom}
-  onCropComplete={(_, croppedAreaPixels) =>
-    setCroppedAreaPixels(croppedAreaPixels)
-  }
-/>
+       {showCropper && cropImageUrl && (
+  <div className="cropper-container">
+    <Cropper
+      image={cropImageUrl}      // ✅ stable URL
+      crop={crop}
+      zoom={zoom}
+      aspect={1}
+      cropShape="round"
+      showGrid={false}
+      onCropChange={setCrop}
+      onZoomChange={setZoom}
+      onCropComplete={(_, croppedAreaPixels) =>
+        setCroppedAreaPixels(croppedAreaPixels)
+      }
+    />
+  
 
-            </div>
+
 
             <div className="cropper-actions">
               <button
