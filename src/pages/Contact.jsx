@@ -36,7 +36,7 @@ export default function Contact({ theme }) {
 
     try {
       setLoading(true);
-      await axios.post("http://localhost:5000/api/contact", form);
+      await axios.post("https://mayos-backend.onrender.com/api/contact", form);
       setSuccess("✅ Message sent! Check your email for confirmation.");
       setForm({ name: "", email: "", message: "" });
     } catch (err) {
