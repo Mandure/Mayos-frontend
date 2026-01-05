@@ -165,43 +165,48 @@ export default function AdminProducts() {
           onChange={handleChange}
         />
 
-    {/* Cropper Modal */}
+  {/* Cropper Modal */}
 {showCropper && tempFile && (
   <div className="cropper-modal">
     <div className="cropper-container">
+      {/* Stable object URL */}
       <Cropper
-        image={URL.createObjectURL(tempFile)} // Original image
+        image={tempFile && URL.createObjectURL(tempFile)}
         crop={crop}
         zoom={zoom}
-        aspect={1}           // Square
-        cropShape="rect"     // Rectangle/square
+        aspect={1}
+        cropShape="rect"
         showGrid={true}
         zoomWithScroll={true}
         onCropChange={setCrop}
-        onZoomChange={(z) => setZoom(Number(z))}
+        onZoomChange={setZoom}
         onCropComplete={(_, croppedPixels) => setCroppedAreaPixels(croppedPixels)}
         restrictPosition={false}
       />
 
-      {/* Cropper Action Buttons */}
+      {/* Cropper Action Buttons INSIDE modal */}
       <div className="cropper-actions">
         <button
           type="button"
           onClick={async () => {
-            if (!tempFile || !croppedAreaPixels) return;
+            if (!tempFile) return;
 
-            const img = new Image();
             const objectUrl = URL.createObjectURL(tempFile);
+            const img = new Image();
             img.src = objectUrl;
 
             img.onload = async () => {
-              URL.revokeObjectURL(objectUrl); // Free memory
+              URL.revokeObjectURL(objectUrl); // free memory
 
-              // Crop + resize to 800x800
-              const croppedFile = await cropProductImage(img.src, croppedAreaPixels, 800, 800);
-              setForm((prev) => ({ ...prev, image: croppedFile }));
+              if (img.width === 800 && img.height === 800) {
+                setForm((prev) => ({ ...prev, image: tempFile }));
+              } else {
+                const croppedFile = await cropProductImage(img.src, croppedAreaPixels);
+                setForm((prev) => ({ ...prev, image: croppedFile }));
+              }
 
               setShowCropper(false);
+              setTempFile(null); // optional: clear tempFile after crop
             };
           }}
         >
@@ -221,6 +226,7 @@ export default function AdminProducts() {
     </div>
   </div>
 )}
+
 
         {/* Cloudinary URL */}
         <input
