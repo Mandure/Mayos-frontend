@@ -169,9 +169,8 @@ export default function AdminProducts() {
 {showCropper && tempFile && (
   <div className="cropper-modal">
     <div className="cropper-container">
-      {/* Stable object URL */}
       <Cropper
-        image={tempFile && URL.createObjectURL(tempFile)}
+        image={URL.createObjectURL(tempFile)} // original file
         crop={crop}
         zoom={zoom}
         aspect={1}
@@ -184,12 +183,15 @@ export default function AdminProducts() {
         restrictPosition={false}
       />
 
-      {/* Cropper Action Buttons INSIDE modal */}
+      {/* Buttons stay inside the modal */}
       <div className="cropper-actions">
         <button
           type="button"
           onClick={async () => {
             if (!tempFile) return;
+
+            // Keep original for upload
+            const originalFile = tempFile;
 
             const objectUrl = URL.createObjectURL(tempFile);
             const img = new Image();
@@ -198,15 +200,18 @@ export default function AdminProducts() {
             img.onload = async () => {
               URL.revokeObjectURL(objectUrl); // free memory
 
+              // If image already 800x800 → skip cropping
               if (img.width === 800 && img.height === 800) {
-                setForm((prev) => ({ ...prev, image: tempFile }));
+                setForm((prev) => ({ ...prev, image: originalFile }));
               } else {
                 const croppedFile = await cropProductImage(img.src, croppedAreaPixels);
                 setForm((prev) => ({ ...prev, image: croppedFile }));
               }
 
+              // Show cropped in admin panel
               setShowCropper(false);
-              setTempFile(null); // optional: clear tempFile after crop
+
+              // DO NOT clear tempFile yet, keep original for upload
             };
           }}
         >
@@ -217,7 +222,7 @@ export default function AdminProducts() {
           type="button"
           onClick={() => {
             setShowCropper(false);
-            setTempFile(null);
+            setTempFile(null); // cancel cropping: discard tempFile
           }}
         >
           Cancel
@@ -226,6 +231,7 @@ export default function AdminProducts() {
     </div>
   </div>
 )}
+
 
 
         {/* Cloudinary URL */}
