@@ -173,17 +173,17 @@ export default function AdminProducts() {
        {showCropper && cropImageUrl && (
   <div className="cropper-container">
     <Cropper
-      image={cropImageUrl}      // ✅ stable URL
-      crop={crop}
-      zoom={zoom}
-      aspect={1}
-      cropShape="round"
-      showGrid={false}
-      onCropChange={setCrop}
-      onZoomChange={setZoom}
-      onCropComplete={(_, croppedAreaPixels) =>
-        setCroppedAreaPixels(croppedAreaPixels)
-      }
+       image={cropImageUrl}
+    crop={crop}
+    zoom={zoom}
+    aspect={1}        // square
+    cropShape="rect"  // square
+    showGrid={true}
+    onCropChange={setCrop}
+    onZoomChange={setZoom}
+    onCropComplete={(_, croppedAreaPixels) =>
+    setCroppedAreaPixels(croppedAreaPixels)
+    }
     />
   
 
