@@ -21,7 +21,7 @@ export default function AdminProducts() {
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
   const [showCropper, setShowCropper] = useState(false);
   const [tempFile, setTempFile] = useState(null);
-  const [cropImageUrl, setCropImageUrl] = useState(null);
+  
   // Form
   const [form, setForm] = useState({
     name: "",
@@ -49,19 +49,15 @@ export default function AdminProducts() {
   const handleChange = (e) => {
     const { name, type, files, value } = e.target;
 
-   if (type === "file" && files && files[0]) {
+    if (type === "file" && files && files[0]) {
   setTempFile(files[0]);
 
-  // ✅ Create stable object URL for cropper
-  setCropImageUrl(URL.createObjectURL(files[0]));
-
-  // Reset cropper
+  // RESET cropper state ✅
   setCrop({ x: 0, y: 0 });
   setZoom(1);
   setCroppedAreaPixels(null);
 
   setShowCropper(true);
-   
 } else {
       setForm((prev) => ({
         ...prev,
@@ -169,68 +165,65 @@ export default function AdminProducts() {
           onChange={handleChange}
         />
 
-        {/* Cropper Modal */}
-       {showCropper && cropImageUrl && (
-  <div className="cropper-container">
-    <Cropper
-       image={cropImageUrl}
-    crop={crop}
-    zoom={zoom}
-    aspect={1}        // square
-    cropShape="rect"  // square
-    showGrid={true}
-    onCropChange={setCrop}
-    onZoomChange={setZoom}
-    onCropComplete={(_, croppedAreaPixels) =>
-    setCroppedAreaPixels(croppedAreaPixels)
-    }
-    />
-  
+    {/* Cropper Modal */}
+{showCropper && tempFile && (
+  <div className="cropper-modal">
+    <div className="cropper-container">
+      <Cropper
+        image={URL.createObjectURL(tempFile)}
+        crop={crop}
+        zoom={zoom}
+        aspect={1}
+        cropShape="rect"
+        showGrid={true}
+        zoomWithScroll={true}
+        onCropChange={setCrop}
+        onZoomChange={setZoom}
+        onCropComplete={(_, croppedPixels) => setCroppedAreaPixels(croppedPixels)}
+        restrictPosition={false}
+      />
 
+      {/* Cropper Action Buttons INSIDE modal */}
+      <div className="cropper-actions">
+        <button
+          type="button"
+          onClick={async () => {
+            if (!tempFile) return;
 
+            const img = new Image();
+            const objectUrl = URL.createObjectURL(tempFile);
+            img.src = objectUrl;
 
-            <div className="cropper-actions">
-              <button
-  type="button"
-  onClick={async () => {
-    const img = new Image();
-    img.src = URL.createObjectURL(tempFile);
+            img.onload = async () => {
+              URL.revokeObjectURL(objectUrl); // Free memory
 
-    img.onload = async () => {
-      // 🟢 If image already 800x800 → skip cropping
-      if (img.width === 800 && img.height === 800) {
-        setForm((prev) => ({
-          ...prev,
-          image: tempFile,
-        }));
-      } else {
-        // 🟡 Crop + resize
-        const croppedFile = await cropProductImage(
-          img.src,
-          croppedAreaPixels
-        );
-        setForm((prev) => ({ ...prev, image: croppedFile }));
-      }
+              if (img.width === 800 && img.height === 800) {
+                setForm((prev) => ({ ...prev, image: tempFile }));
+              } else {
+                const croppedFile = await cropProductImage(img.src, croppedAreaPixels);
+                setForm((prev) => ({ ...prev, image: croppedFile }));
+              }
 
-      setShowCropper(false);
-    };
-  }}
->
-  Save Crop
-</button>
+              setShowCropper(false);
+            };
+          }}
+        >
+          Save Crop
+        </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setShowCropper(false);
-                  setTempFile(null);
-                }}
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => {
+            setShowCropper(false);
+            setTempFile(null);
+          }}
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+)}
 
         {/* Cloudinary URL */}
         <input
