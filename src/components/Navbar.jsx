@@ -31,7 +31,14 @@ export default function Navbar({ theme, setTheme }) {
       <div className="nav-inner">
       
         {/* LOGO */}
-        <Link to="/" className="nav-logo">Mayos Kids</Link>
+<Link to="/" className="nav-logo">
+  <img
+    src="https://res.cloudinary.com/dxlmd2jix/image/upload/v1767625512/MayosNavbar_uobmpp.png"
+    alt="Mayos Kids"
+    className="nav-logo-img"
+  />
+</Link>
+
 
         {/* SEARCH */}
         {!isAuthPage && (
