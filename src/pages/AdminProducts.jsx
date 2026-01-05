@@ -170,25 +170,25 @@ export default function AdminProducts() {
   <div className="cropper-modal">
     <div className="cropper-container">
       <Cropper
-        image={URL.createObjectURL(tempFile)}
+        image={URL.createObjectURL(tempFile)} // Original image
         crop={crop}
         zoom={zoom}
-        aspect={1}
-        cropShape="rect"
+        aspect={1}           // Square
+        cropShape="rect"     // Rectangle/square
         showGrid={true}
         zoomWithScroll={true}
         onCropChange={setCrop}
-        onZoomChange={setZoom}
+        onZoomChange={(z) => setZoom(Number(z))}
         onCropComplete={(_, croppedPixels) => setCroppedAreaPixels(croppedPixels)}
         restrictPosition={false}
       />
 
-      {/* Cropper Action Buttons INSIDE modal */}
+      {/* Cropper Action Buttons */}
       <div className="cropper-actions">
         <button
           type="button"
           onClick={async () => {
-            if (!tempFile) return;
+            if (!tempFile || !croppedAreaPixels) return;
 
             const img = new Image();
             const objectUrl = URL.createObjectURL(tempFile);
@@ -197,12 +197,9 @@ export default function AdminProducts() {
             img.onload = async () => {
               URL.revokeObjectURL(objectUrl); // Free memory
 
-              if (img.width === 800 && img.height === 800) {
-                setForm((prev) => ({ ...prev, image: tempFile }));
-              } else {
-                const croppedFile = await cropProductImage(img.src, croppedAreaPixels);
-                setForm((prev) => ({ ...prev, image: croppedFile }));
-              }
+              // Crop + resize to 800x800
+              const croppedFile = await cropProductImage(img.src, croppedAreaPixels, 800, 800);
+              setForm((prev) => ({ ...prev, image: croppedFile }));
 
               setShowCropper(false);
             };
