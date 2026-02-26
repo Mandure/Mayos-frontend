@@ -1,4 +1,5 @@
 // src/context/AuthContext.jsx
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import { createContext, useState, useEffect } from "react";
 import API, { setAuthToken } from "../api/api";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
