@@ -1,3 +1,4 @@
+//App.js
 import { useEffect, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 
@@ -22,10 +23,17 @@ import OtpEmail from "./pages/OtpEmail";
 import Cart from "./pages/Cart";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import AdminChat from "./pages/AdminChat";
+import UserChat from "./pages/UserChat";
 import "./styles/main.css";
 import "./styles/Navbar.css";
 import "./styles/Footer.css";
 import "./styles/Auth.css";
+
+
+import axios from "axios";
+axios.defaults.withCredentials = true;
+
 
 export default function App() {
   const location = useLocation();
@@ -74,8 +82,10 @@ export default function App() {
           <Route path="/my-orders" element={<ProtectedRoute><MyOrders /></ProtectedRoute>} />
           <Route path="/orders" element={<ProtectedRoute><Orders /></ProtectedRoute>} />
           <Route path="/about" element={<About />} />
+          <Route path="/chat" element={<UserChat />} />
           <Route path="/contact" element={<Contact />} />
           {/* ADMIN */}
+          <Route path="/admin/chat" element={<AdminChat />} />
           <Route
   path="/admin/products"
   element={

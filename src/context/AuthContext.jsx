@@ -1,12 +1,11 @@
 // src/context/AuthContext.jsx
 import { createContext, useState, useEffect } from "react";
-import axios from "axios";
+import API, { setAuthToken } from "../api/api";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "../firebase";
 
 export const AuthContext = createContext();
 
-const API = "https://mayos-backend.onrender.com/api/auth";
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {

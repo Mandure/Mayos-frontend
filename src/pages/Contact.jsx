@@ -1,3 +1,4 @@
+//pages/Contact.jsx
 import React, { useState } from "react";
 import axios from "axios";
 import "../styles/Contact.css";
@@ -36,7 +37,7 @@ export default function Contact({ theme }) {
 
     try {
       setLoading(true);
-      await axios.post("https://mayos-backend.onrender.com/api/contact", form);
+      await axios.post("http://localhost:5000/api/contact", form);
       setSuccess("✅ Message sent! Check your email for confirmation.");
       setForm({ name: "", email: "", message: "" });
     } catch (err) {
